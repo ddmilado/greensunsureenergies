@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { authReturnPath } from "../auth-return-path";
 import { createServerClient_ } from "../supabase/server";
 
 const SignupSchema = z.object({
@@ -41,7 +42,8 @@ export async function signupAction(_prev: AuthFormState | undefined, formData: F
   // Supabase may require email confirmation depending on project settings.
   // If auto-confirm is on, the user is signed in.
   revalidatePath("/", "layout");
-  redirect("/account?welcome=1");
+  const next = authReturnPath(formData.get("next")?.toString());
+  redirect(next === "/account" ? "/account?welcome=1" : next);
 }
 
 const LoginSchema = z.object({
@@ -63,8 +65,7 @@ export async function loginAction(_prev: AuthFormState | undefined, formData: Fo
     return { message: "Invalid email or password." };
   }
   revalidatePath("/", "layout");
-  const next = (formData.get("next") as string) || "/account";
-  redirect(next);
+  redirect(authReturnPath(formData.get("next")?.toString()));
 }
 
 export async function logoutAction() {

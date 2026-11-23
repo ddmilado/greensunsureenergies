@@ -7,7 +7,8 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { MobileQuickBar } from "./components/MobileQuickBar";
 import { AnalyticsScripts } from "./components/AnalyticsScripts";
-import { ChatBot } from "./components/ChatBot";
+import { DeferredChatBot } from "./components/DeferredChatBot";
+import { PublicChrome } from "./components/PublicChrome";
 import { site } from "./data/site";
 import { localBusinessJsonLd, organizationJsonLd, websiteJsonLd } from "./data/jsonLd";
 import "./globals.css";
@@ -129,12 +130,15 @@ export default function RootLayout({
       </head>
       <body className="min-h-full bg-[var(--paper)] text-[var(--ink-950)]">
         <JsonLd data={[organizationJsonLd(), localBusinessJsonLd(), websiteJsonLd()]} />
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-        <MobileQuickBar />
+        <PublicChrome
+          header={<SiteHeader />}
+          footer={<SiteFooter />}
+          quickBar={<MobileQuickBar />}
+        >
+          {children}
+        </PublicChrome>
         <AnalyticsScripts />
-        <ChatBot />
+        <DeferredChatBot />
         <Analytics />
         <SpeedInsights />
       </body>

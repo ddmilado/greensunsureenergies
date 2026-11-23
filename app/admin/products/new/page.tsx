@@ -11,7 +11,7 @@ export default async function NewProductPage() {
   return (
     <div>
       <AdminHeader eyebrow="Commerce · New" title="Add product" description="Create a listing for the store catalog." />
-      <div className="mt-6">
+      <div className="mt-4">
         <ProductForm
           action={createProductAction}
           categories={categories}

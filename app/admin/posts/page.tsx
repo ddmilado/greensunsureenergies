@@ -27,7 +27,7 @@ export default async function AdminPostsListPage() {
         action={<AdminNewButton href="/admin/posts/new" label="+ New post" />}
       />
 
-      <div className="mt-6">
+      <div className="mt-4">
         {posts.length === 0 ? (
           <Panel>
             <AdminEmpty

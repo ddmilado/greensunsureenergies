@@ -4,16 +4,24 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 import { AuthPasswordField } from "../components/AuthPasswordField";
 import { GoogleSignInButton } from "../components/GoogleSignInButton";
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { signupAction, type AuthFormState } from "@/app/lib/actions/auth";
 
 export function SignupForm() {
   const [state, action, pending] = useActionState<AuthFormState | undefined, FormData>(signupAction, undefined);
+  // Read after mount so /signup stays static and the form is server-rendered.
+  const [next, setNext] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    setNext(new URLSearchParams(window.location.search).get("next") ?? undefined);
+  }, []);
+  const loginHref = next ? `/login?next=${encodeURIComponent(next)}` : "/login";
+
   return (
     <>
-      <GoogleSignInButton />
+      <GoogleSignInButton next={next} />
       <div className="auth-divider"><span>or sign up with email</span></div>
       <form action={action} className="auth-form" aria-busy={pending}>
+        <input type="hidden" name="next" value={next ?? ""} />
         <div>
           <label htmlFor="full_name">Full name</label>
           <input
@@ -56,7 +64,7 @@ export function SignupForm() {
         <p className="auth-privacy">Read how we handle your information in our <Link href="/privacy-policy">privacy policy</Link>.</p>
         <p className="auth-switch">
           Already have one?{" "}
-          <Link href="/login">
+          <Link href={loginHref}>
             Sign in
           </Link>
         </p>

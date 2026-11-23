@@ -20,7 +20,7 @@ export default async function AdminProjectsListPage() {
         action={<AdminNewButton href="/admin/projects/new" label="+ New project" />}
       />
 
-      <div className="mt-6">
+      <div className="mt-4">
         {projects.length === 0 ? (
           <Panel>
             <AdminEmpty

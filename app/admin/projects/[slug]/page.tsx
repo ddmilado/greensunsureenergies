@@ -15,7 +15,7 @@ export default async function EditProjectPage({ params }: { params: Promise<Para
   return (
     <div>
       <AdminHeader eyebrow="Content · Edit" title={`Edit project`} description={`Slug: ${project.slug}`} />
-      <div className="mt-6">
+      <div className="mt-4">
         <ProjectForm
           slug={project.slug}
           action={updateProjectAction as unknown as Parameters<typeof ProjectForm>[0]["action"]}

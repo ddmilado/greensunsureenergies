@@ -10,8 +10,8 @@ type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
 type ImageRow = { url: string; alt: string };
 
 const input =
-  "w-full rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] px-3.5 py-2.5 text-sm text-[var(--ink-950)] outline-none transition duration-300 focus:border-[var(--brand-green)] focus:bg-white focus:ring-2 focus:ring-[var(--ring)]";
-const label = "text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-600)]";
+  "w-full rounded-lg border border-[var(--line)] bg-[var(--panel-muted)] px-3 py-2 text-[13px] text-[var(--ink-950)] outline-none transition duration-300 focus:border-[var(--brand-green)] focus:bg-white focus:ring-2 focus:ring-[var(--ring)]";
+const label = "text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-600)]";
 
 export function ProductForm({
   action,
@@ -70,18 +70,18 @@ export function ProductForm({
         const hidden = (e.currentTarget.elements.namedItem("images") as HTMLInputElement | null);
         if (hidden) hidden.value = JSON.stringify(images);
       }}
-      className="grid gap-5"
+      className="grid gap-4"
     >
       {state?.message && (
-        <p className="rounded-xl bg-red-50 p-3.5 text-sm text-red-700 ring-1 ring-red-200">{state.message}</p>
+        <p className="rounded-xl bg-red-50 p-3.5 text-[13px] text-red-700 ring-1 ring-red-200">{state.message}</p>
       )}
-      {uploadError && <p className="rounded-xl bg-red-50 p-3.5 text-sm text-red-700 ring-1 ring-red-200">{uploadError}</p>}
+      {uploadError && <p className="rounded-xl bg-red-50 p-3.5 text-[13px] text-red-700 ring-1 ring-red-200">{uploadError}</p>}
 
       <div className="grid gap-4 md:grid-cols-2">
         <label className="grid gap-1.5">
           <span className={label}>Name *</span>
           <input name="name" required defaultValue={valueOf("name")} className={input} />
-          {get("name") && <span className="text-xs text-red-600">{get("name")}</span>}
+          {get("name") && <span className="text-[11px] text-red-600">{get("name")}</span>}
         </label>
         <label className="grid gap-1.5">
           <span className={label}>Slug *</span>
@@ -93,7 +93,7 @@ export function ProductForm({
             className={input}
             disabled={isEdit}
           />
-          {get("slug") && <span className="text-xs text-red-600">{get("slug")}</span>}
+          {get("slug") && <span className="text-[11px] text-red-600">{get("slug")}</span>}
         </label>
       </div>
 
@@ -127,7 +127,7 @@ export function ProductForm({
             defaultValue={valueOf("price_ngn") || (defaults?.price_kobo ? String(Number(defaults.price_kobo) / 100) : "")}
             className={input}
           />
-          {get("price_ngn") && <span className="text-xs text-red-600">{get("price_ngn")}</span>}
+          {get("price_ngn") && <span className="text-[11px] text-red-600">{get("price_ngn")}</span>}
         </label>
         <label className="grid gap-1.5">
           <span className={label}>Compare-at (₦)</span>
@@ -184,10 +184,10 @@ export function ProductForm({
       </label>
 
       {/* Images */}
-      <div className="grid gap-3 rounded-2xl bg-[var(--panel-muted)] p-5 ring-1 ring-[var(--line)]">
+      <div className="grid gap-3 rounded-xl bg-[var(--panel-muted)] p-4 ring-1 ring-[var(--line)]">
         <div className="flex items-center justify-between">
           <span className={label}>Images</span>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-white transition duration-500 ease-[var(--ease-out-heavy)] hover:bg-[var(--brand-blue)] active:scale-[0.96]">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--surface)] px-3 py-2 text-[11px] font-semibold text-white transition duration-500 ease-[var(--ease-out-heavy)] hover:bg-[var(--brand-blue)] active:scale-[0.96]">
             {uploading ? "Uploading…" : "Upload image"}
             <input type="file" accept="image/*" className="hidden" disabled={uploading} onChange={handleUpload} />
           </label>
@@ -214,7 +214,7 @@ export function ProductForm({
             <button
               type="button"
               onClick={() => setImages((prev) => prev.filter((_, idx) => idx !== i))}
-              className="shrink-0 rounded-full border border-red-200 px-3 py-2 text-xs font-medium text-red-600 transition hover:bg-red-50"
+              className="shrink-0 rounded-lg border border-red-200 px-3 py-2 text-[11px] font-medium text-red-600 transition hover:bg-red-50"
             >
               Remove
             </button>
@@ -224,7 +224,7 @@ export function ProductForm({
         <button
           type="button"
           onClick={() => setImages((prev) => [...prev, { url: "", alt: "" }])}
-          className="justify-self-start rounded-full border border-dashed border-[var(--ink-300)] px-4 py-2 text-xs font-medium text-[var(--ink-600)] transition hover:border-[var(--brand-green)] hover:text-[var(--ink-950)]"
+          className="justify-self-start rounded-lg border border-dashed border-[var(--ink-300)] px-3 py-2 text-[11px] font-medium text-[var(--ink-600)] transition hover:border-[var(--brand-green)] hover:text-[var(--ink-950)]"
         >
           + Add image URL
         </button>
@@ -232,7 +232,7 @@ export function ProductForm({
       </div>
 
       <div className="flex items-center gap-6">
-        <label className="flex items-center gap-2.5 text-sm text-[var(--ink-700)]">
+        <label className="flex items-center gap-2.5 text-[13px] text-[var(--ink-700)]">
           <input
             type="checkbox"
             name="active"

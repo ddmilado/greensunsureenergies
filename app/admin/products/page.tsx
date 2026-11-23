@@ -21,7 +21,7 @@ export default async function AdminProductsPage() {
         action={<AdminNewButton href="/admin/products/new" label="+ New product" />}
       />
 
-      <div className="mt-6">
+      <div className="mt-4">
         {products.length === 0 ? (
           <Panel>
             <AdminEmpty

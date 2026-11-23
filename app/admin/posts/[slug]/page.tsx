@@ -15,7 +15,7 @@ export default async function EditPostPage({ params }: { params: Promise<Params>
   return (
     <div>
       <AdminHeader eyebrow="Content · Edit" title={`Edit post`} description={`Slug: ${post.slug}`} />
-      <div className="mt-6">
+      <div className="mt-4">
         <PostForm
           slug={post.slug}
           action={updatePostAction as unknown as Parameters<typeof PostForm>[0]["action"]}

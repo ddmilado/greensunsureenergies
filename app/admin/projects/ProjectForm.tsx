@@ -7,8 +7,8 @@ type ActionState = { errors?: Record<string, string[]>; message?: string } | und
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
 
 const input =
-  "w-full rounded-xl border border-[var(--line)] bg-[var(--panel-muted)] px-3.5 py-2.5 text-sm text-[var(--ink-950)] outline-none transition duration-300 focus:border-[var(--brand-green)] focus:bg-white focus:ring-2 focus:ring-[var(--ring)]";
-const label = "text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-600)]";
+  "w-full rounded-lg border border-[var(--line)] bg-[var(--panel-muted)] px-3 py-2 text-[13px] text-[var(--ink-950)] outline-none transition duration-300 focus:border-[var(--brand-green)] focus:bg-white focus:ring-2 focus:ring-[var(--ring)]";
+const label = "text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-600)]";
 
 export function ProjectForm({
   action,
@@ -33,16 +33,16 @@ export function ProjectForm({
   const valueOf = (k: string) => (defaults ? String((defaults as Record<string, unknown>)[k] ?? "") : "");
   const checked = (k: string) => Boolean((defaults as Record<string, unknown> | undefined)?.[k]);
   return (
-    <form action={formAction} className="grid gap-5">
+    <form action={formAction} className="grid gap-4">
       {state?.message && (
-        <p className="rounded-xl bg-red-50 p-3.5 text-sm text-red-700 ring-1 ring-red-200">{state.message}</p>
+        <p className="rounded-xl bg-red-50 p-3.5 text-[13px] text-red-700 ring-1 ring-red-200">{state.message}</p>
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
         <label className="grid gap-1.5">
           <span className={label}>Title *</span>
           <input name="title" required defaultValue={valueOf("title")} className={input} />
-          {get("title") && <span className="text-xs text-red-600">{get("title")}</span>}
+          {get("title") && <span className="text-[11px] text-red-600">{get("title")}</span>}
         </label>
         <label className="grid gap-1.5">
           <span className={label}>Slug *</span>
@@ -55,7 +55,7 @@ export function ProjectForm({
             disabled={isEdit}
             title="Lowercase letters, numbers, dashes."
           />
-          {get("slug") && <span className="text-xs text-red-600">{get("slug")}</span>}
+          {get("slug") && <span className="text-[11px] text-red-600">{get("slug")}</span>}
         </label>
       </div>
 
@@ -69,7 +69,7 @@ export function ProjectForm({
             placeholder="Homes / Business / Industrial / Scale"
             className={input}
           />
-          {get("category") && <span className="text-xs text-red-600">{get("category")}</span>}
+          {get("category") && <span className="text-[11px] text-red-600">{get("category")}</span>}
         </label>
         <label className="grid gap-1.5">
           <span className={label}>Client type</span>
@@ -123,16 +123,16 @@ export function ProjectForm({
 
       <label className="grid gap-1.5">
         <span className={label}>Body (Markdown)</span>
-        <textarea name="body" defaultValue={valueOf("body")} rows={12} className={`${input} font-mono text-xs`} />
-        <span className="text-xs text-neutral-500">Use ## headings, ### sub-headings, - bullet lists, blank lines for paragraphs.</span>
+        <textarea name="body" defaultValue={valueOf("body")} rows={12} className={`${input} font-mono text-[11px]`} />
+        <span className="text-[11px] text-neutral-500">Use ## headings, ### sub-headings, - bullet lists, blank lines for paragraphs.</span>
       </label>
 
       <div className="flex flex-wrap items-center gap-6">
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex items-center gap-2 text-[13px]">
           <input type="checkbox" name="featured" defaultChecked={checked("featured")} />
           Featured (highlight on home page)
         </label>
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex items-center gap-2 text-[13px]">
           <input type="checkbox" name="active" defaultChecked={defaults ? checked("active") : true} />
           Active (show on site)
         </label>

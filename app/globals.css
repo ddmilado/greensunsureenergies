@@ -406,8 +406,8 @@ section.bg-\[var\(--surface\)\] .section-eyebrow { color: #f0f9f4; }
 .home-refresh .value-tile > div { border-radius: inherit; }
 
 /* Account entry: a calm, shared home for sign-in and registration. */
-.auth-page { padding: 6rem 1rem 2.5rem; }
-.auth-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1060px; margin-inline: auto; overflow: hidden; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--shell); }
+.auth-page { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: clamp(1.25rem, 3vw, 2.5rem) 1rem; }
+.auth-shell { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1060px; margin-inline: auto; overflow: hidden; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--shell); }
 .auth-story { position: relative; min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.5rem, 3.5vw, 2.5rem); color: #fff; background: #073c2b; }
 .auth-story-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #03150d45, #03150d60 30%, #03150df0); }
 .auth-story-top, .auth-story-copy { position: relative; z-index: 1; }
@@ -461,7 +461,7 @@ html.dark .auth-field-error, html.dark .auth-message { color: #ffb4ac; }
 .auth-help a { display: inline-flex; align-items: center; gap: .25rem; font-weight: 600; color: var(--ink-700); }
 .auth-page :is(a, button, input):focus-visible { outline: 2px solid var(--brand-green); outline-offset: 3px; }
 @media (max-width: 767px) {
-  .auth-page { padding: 5.5rem .75rem 2rem; }
+  .auth-page { padding: 1rem .75rem; }
   .auth-shell { grid-template-columns: minmax(0, 1fr); border-radius: 1rem; }
   .auth-story { display: none; }
   .auth-form-panel { padding: 1.25rem; }

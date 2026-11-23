@@ -9,7 +9,7 @@ export default function NewProjectPage() {
   return (
     <div>
       <AdminHeader eyebrow="Content · New" title="Add project" description="Publish a new installation case study." />
-      <div className="mt-6">
+      <div className="mt-4">
         <ProjectForm action={createProjectAction} />
       </div>
     </div>

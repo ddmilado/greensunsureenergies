@@ -9,7 +9,7 @@ export default function NewPostPage() {
   return (
     <div>
       <AdminHeader eyebrow="Content · New" title="Write post" description="Publish a new article to the blog." />
-      <div className="mt-6">
+      <div className="mt-4">
         <PostForm action={createPostAction} />
       </div>
     </div>

@@ -27,7 +27,7 @@ export default async function EditProductPage({ params }: { params: Promise<Para
           View on site ↗
         </a>
       </div>
-      <div className="mt-6">
+      <div className="mt-4">
         <ProductForm
           slug={product.slug}
           action={updateProductAction as unknown as Parameters<typeof ProductForm>[0]["action"]}

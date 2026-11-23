@@ -33,7 +33,7 @@ export default async function AdminOrdersPage() {
         }
       />
 
-      <div className="mt-6">
+      <div className="mt-4">
         {orders.length === 0 ? (
           <Panel>
             <AdminEmpty

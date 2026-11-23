@@ -16,8 +16,8 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return applyCookies(new NextResponse(null, {
-    status: 303,
-    headers: { location, "Cache-Control": "private, no-store" },
-  }));
+  // A relative Location header throws inside Next's proxy/route adapter.
+  const response = NextResponse.redirect(new URL(location, request.nextUrl.origin), 303);
+  response.headers.set("Cache-Control", "private, no-store");
+  return applyCookies(response);
 }

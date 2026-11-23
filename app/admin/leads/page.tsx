@@ -38,7 +38,7 @@ export default async function AdminLeadsPage() {
       />
 
       {leads.length === 0 ? (
-        <div className="mt-6">
+        <div className="mt-4">
           <Panel>
             <AdminEmpty
               title="No leads yet"
@@ -47,24 +47,23 @@ export default async function AdminLeadsPage() {
           </Panel>
         </div>
       ) : (
-        <div className="mt-6 grid gap-4">
+        <div className="mt-4 grid gap-3">
           {leads.map((lead) => {
             const meta = (lead.meta ?? {}) as Record<string, unknown>;
             return (
               <article
                 key={lead.id}
-                className="overflow-hidden rounded-[1.5rem] bg-[var(--panel)] ring-1 shadow-[0_2px_16px_rgba(3,21,13,0.04)] transition hover:shadow-[0_10px_32px_rgba(3,21,13,0.08)] ring-[var(--line)]"
+                className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--panel)] transition hover:border-[var(--brand-green)]/30"
               >
-                <div className="h-0.5 w-full bg-gradient-to-r from-[var(--brand-green)]/50 via-[var(--solar-lime)]/60 to-transparent" />
-                <div className="p-5 md:p-6">
+                <div className="p-4">
                   <header className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--ink-600)]">
+                      <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-600)]">
                         <span className="capitalize">{lead.kind}</span>
                         <LeadPill status={lead.status} />
                       </p>
-                      <h2 className="mt-1.5 text-lg font-semibold tracking-[-0.02em] text-[var(--ink-950)]">{lead.name ?? "(no name)"}</h2>
-                      <p className="text-sm text-[var(--ink-600)]">
+                      <h2 className="mt-1 text-[13.5px] font-semibold text-[var(--ink-950)]">{lead.name ?? "(no name)"}</h2>
+                      <p className="text-[12px] text-[var(--ink-600)]">
                         {lead.phone && (
                           <a href={`tel:${lead.phone}`} className="hover:underline">
                             {lead.phone}
@@ -77,20 +76,20 @@ export default async function AdminLeadsPage() {
                           </a>
                         )}
                       </p>
-                      <p className="tnum mt-1 text-xs text-[var(--ink-300)]">
+                      <p className="tnum mt-1 text-[10.5px] text-[var(--ink-300)]">
                         {fmt(lead.created_at)}
                         {lead.source ? ` · via ${lead.source}` : ""}
                         {lead.page_path ? ` · ${lead.page_path}` : ""}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <form action={updateLeadStatusAction} className="flex items-center gap-2">
+                      <form action={updateLeadStatusAction} className="flex items-center gap-1.5">
                         <input type="hidden" name="id" value={lead.id} />
                         <select
                           name="status"
                           defaultValue={lead.status}
                           aria-label={`Update status for ${lead.name ?? "lead"}`}
-                          className="min-h-9 rounded-full border border-[var(--line)] bg-[var(--panel-muted)] px-3 text-xs font-medium capitalize text-[var(--ink-950)] outline-none transition focus:border-[var(--brand-green)] focus:ring-2 focus:ring-[var(--ring)]"
+                          className="h-8 rounded-lg border border-[var(--line)] bg-[var(--panel-muted)] px-2.5 text-[11px] font-medium capitalize text-[var(--ink-950)] outline-none transition focus:border-[var(--brand-green)] focus:ring-2 focus:ring-[var(--ring)]"
                         >
                           {STATUSES.map((s) => (
                             <option key={s} value={s}>
@@ -100,14 +99,14 @@ export default async function AdminLeadsPage() {
                         </select>
                         <button
                           type="submit"
-                          className="min-h-9 rounded-full bg-[var(--surface)] px-3.5 text-xs font-semibold text-white transition duration-500 ease-[var(--ease-out-heavy)] hover:bg-[var(--brand-blue)] active:scale-[0.96]"
+                          className="h-8 rounded-lg bg-[var(--surface)] px-3 text-[11px] font-semibold text-white transition hover:bg-[var(--brand-blue)] active:scale-[0.98]"
                         >
                           Update
                         </button>
                       </form>
                       <form action={deleteLeadAction}>
                         <input type="hidden" name="id" value={lead.id} />
-                        <ConfirmDeleteButton message="Delete this lead? This cannot be undone." className="rounded-full px-1 text-xs font-medium text-red-600 hover:underline">
+                        <ConfirmDeleteButton message="Delete this lead? This cannot be undone." className="px-1 text-[11px] font-medium text-red-600 hover:underline">
                           Delete
                         </ConfirmDeleteButton>
                       </form>
@@ -115,16 +114,16 @@ export default async function AdminLeadsPage() {
                   </header>
 
                   {lead.message && (
-                    <p className="mt-4 whitespace-pre-wrap rounded-xl bg-[var(--panel-muted)] p-4 text-sm leading-6 text-[var(--ink-700)] ring-1 ring-[var(--line)]">
+                    <p className="mt-3 whitespace-pre-wrap rounded-lg bg-[var(--panel-muted)] p-3 text-[12.5px] leading-5 text-[var(--ink-700)] ring-1 ring-[var(--line)]">
                       {lead.message}
                     </p>
                   )}
 
                   {Object.keys(meta).length > 0 && (
-                    <dl className="mt-4 grid gap-2 text-xs text-[var(--ink-600)] sm:grid-cols-2">
+                    <dl className="mt-3 grid gap-1.5 text-[11px] text-[var(--ink-600)] sm:grid-cols-2">
                       {Object.entries(meta).map(([k, v]) => (
                         <div key={k} className="flex items-baseline gap-2">
-                          <dt className="shrink-0 font-semibold uppercase tracking-[0.12em] text-[var(--ink-300)]">{k.replaceAll("_", " ")}:</dt>
+                          <dt className="shrink-0 font-semibold uppercase tracking-[0.1em] text-[var(--ink-300)]">{k.replaceAll("_", " ")}:</dt>
                           <dd className="truncate">{String(v)}</dd>
                         </div>
                       ))}

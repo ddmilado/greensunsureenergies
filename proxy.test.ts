@@ -23,6 +23,16 @@ function session(expiresIn = 3600) {
   };
 }
 
+// Next's proxy adapter requires an absolute Location header, so callers should
+// never hand it a relative path.
+function redirectLocation(response: NextResponse) {
+  const value = response.headers.get("location");
+  expect(value).toBeTruthy();
+  // Regression: a relative value makes Next's proxy adapter throw `Invalid URL`.
+  expect(value).toMatch(/^https?:\/\//);
+  return new URL(value!);
+}
+
 function sessionHeader(response: NextResponse) {
   return response.cookies.getAll()
     .filter(({ name }) => name.startsWith(authCookie + "."))
@@ -61,7 +71,7 @@ describe("Supabase authentication routes", () => {
 
   it("lands on the dashboard and keeps the chunked Google session across requests", async () => {
     const callback = await GET(oauthRequest());
-    expect(callback.headers.get("location")).toBe("/account");
+    expect(redirectLocation(callback).pathname).toBe("/account");
     expect(callback.headers.get("cache-control")).toMatch(/no-store/);
     expect(callback.cookies.get(authCookie + ".0")?.maxAge).toBeGreaterThan(0);
     expect(callback.cookies.get(authCookie + ".1")?.value).toBeTruthy();
@@ -73,7 +83,7 @@ describe("Supabase authentication routes", () => {
     }
 
     const login = await proxy(new NextRequest(site + "/login", { headers }));
-    expect(login.headers.get("location")).toBe("/account");
+    expect(redirectLocation(login).pathname).toBe("/account");
   });
 
   it("forwards a refreshed session to both the dashboard request and the browser", async () => {
@@ -93,7 +103,7 @@ describe("Supabase authentication routes", () => {
 
   it("keeps the protected destination and query for a signed-out visitor", async () => {
     const response = await proxy(new NextRequest(site + "/checkout/return?reference=order-123"));
-    const location = new URL(response.headers.get("location")!, site);
+    const location = redirectLocation(response);
     expect(location.pathname).toBe("/login");
     expect(location.searchParams.get("next")).toBe("/checkout/return?reference=order-123");
     expect(fetchAuth).not.toHaveBeenCalled();
@@ -107,7 +117,9 @@ describe("Supabase authentication routes", () => {
 
   it("returns users to a visible retry state if Supabase returns no code", async () => {
     const response = await GET(new NextRequest(site + "/api/auth/callback?error=access_denied"));
-    expect(response.headers.get("location")).toBe("/login?error=auth");
+    const location = redirectLocation(response);
+    expect(location.pathname).toBe("/login");
+    expect(location.searchParams.get("error")).toBe("auth");
     expect(fetchAuth).not.toHaveBeenCalled();
   });
 });
