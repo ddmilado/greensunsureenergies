@@ -110,7 +110,10 @@ export async function updateProductAction(
   formData: FormData,
 ): Promise<ProductFormState> {
   await ensureAdmin();
-  const parsed = ProductSchema.safeParse(Object.fromEntries(formData));
+  const raw = Object.fromEntries(formData);
+  // The slug is part of the edit URL; fall back to it when the form omits it.
+  if (typeof raw.slug !== "string" || !raw.slug.trim()) raw.slug = slug;
+  const parsed = ProductSchema.safeParse(raw);
   if (!parsed.success) {
     return { errors: parsed.error.flatten().fieldErrors };
   }

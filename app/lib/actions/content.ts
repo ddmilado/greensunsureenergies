@@ -189,7 +189,10 @@ export async function createProjectAction(_prev: unknown, formData: FormData) {
 
 export async function updateProjectAction(slug: string, _prev: unknown, formData: FormData) {
   await ensureAdmin();
-  const parsed = ProjectInputSchema.safeParse(Object.fromEntries(formData));
+  const raw = Object.fromEntries(formData);
+  // The slug is part of the edit URL; fall back to it when the form omits it.
+  if (typeof raw.slug !== "string" || !raw.slug.trim()) raw.slug = slug;
+  const parsed = ProjectInputSchema.safeParse(raw);
   if (!parsed.success) {
     return { errors: parsed.error.flatten().fieldErrors };
   }
@@ -279,7 +282,10 @@ export async function createPostAction(_prev: unknown, formData: FormData) {
 
 export async function updatePostAction(slug: string, _prev: unknown, formData: FormData) {
   await ensureAdmin();
-  const parsed = PostInputSchema.safeParse(Object.fromEntries(formData));
+  const raw = Object.fromEntries(formData);
+  // The slug is part of the edit URL; fall back to it when the form omits it.
+  if (typeof raw.slug !== "string" || !raw.slug.trim()) raw.slug = slug;
+  const parsed = PostInputSchema.safeParse(raw);
   if (!parsed.success) {
     return { errors: parsed.error.flatten().fieldErrors };
   }

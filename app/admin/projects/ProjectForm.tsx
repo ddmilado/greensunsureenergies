@@ -51,9 +51,12 @@ export function ProjectForm({
             required
             defaultValue={valueOf("slug")}
             pattern="[a-z0-9-]+"
-            className={input}
-            disabled={isEdit}
-            title="Lowercase letters, numbers, dashes."
+            className={`${input}${isEdit ? " cursor-not-allowed opacity-60" : ""}`}
+            readOnly={isEdit}
+            aria-readonly={isEdit}
+            title={
+              isEdit ? "The slug can't be changed after creation." : "Lowercase letters, numbers, dashes."
+            }
           />
           {get("slug") && <span className="text-[11px] text-red-600">{get("slug")}</span>}
         </label>

@@ -64,14 +64,7 @@ export function ProductForm({
   }
 
   return (
-    <form
-      action={formAction}
-      onSubmit={(e) => {
-        const hidden = (e.currentTarget.elements.namedItem("images") as HTMLInputElement | null);
-        if (hidden) hidden.value = JSON.stringify(images);
-      }}
-      className="grid gap-4"
-    >
+    <form action={formAction} className="grid gap-4">
       {state?.message && (
         <p className="rounded-xl bg-red-50 p-3.5 text-[13px] text-red-700 ring-1 ring-red-200">{state.message}</p>
       )}
@@ -90,8 +83,10 @@ export function ProductForm({
             required
             defaultValue={valueOf("slug")}
             pattern="[a-z0-9-]+"
-            className={input}
-            disabled={isEdit}
+            className={`${input}${isEdit ? " cursor-not-allowed opacity-60" : ""}`}
+            readOnly={isEdit}
+            aria-readonly={isEdit}
+            title={isEdit ? "The slug can't be changed after creation." : "Lowercase letters, numbers, dashes."}
           />
           {get("slug") && <span className="text-[11px] text-red-600">{get("slug")}</span>}
         </label>
@@ -228,7 +223,7 @@ export function ProductForm({
         >
           + Add image URL
         </button>
-        <input type="hidden" name="images" />
+        <input type="hidden" name="images" value={JSON.stringify(images.filter((im) => im.url.trim()))} />
       </div>
 
       <div className="flex items-center gap-6">
