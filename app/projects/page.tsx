@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Bank, CalendarCheck, IdentificationCard } from "@phosphor-icons/react/dist/ssr";
+import { ButtonLink } from "../components/ButtonLink";
 import { CTASection } from "../components/CTASection";
 import { JsonLd } from "../components/JsonLd";
 import { PageHero } from "../components/PageHero";
@@ -75,6 +77,68 @@ export default function ProjectsPage() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* Financing banner */}
+      <section className="px-4 pt-24 md:px-8 md:pt-36" aria-label="Solar financing">
+        <Reveal>
+          <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[var(--surface)] p-1.5 text-white ring-1 ring-white/12">
+            <div className="grid gap-10 rounded-[2rem] px-6 py-12 sm:px-10 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--solar-lime)]">
+                  Solar financing — now available
+                </p>
+                <h2 className="mt-4 max-w-2xl text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-5xl">
+                  Love a project like these? Pay for it in installments.
+                </h2>
+                <p className="mt-5 max-w-2xl text-base leading-7 text-white/70 md:text-lg">
+                  You don&rsquo;t have to pay for your solar system all upfront. Apply for financing and,
+                  if you&rsquo;re approved, start enjoying uninterrupted power right away while you repay
+                  monthly over 12–36 months. Financing is available to applicants anywhere in Nigeria.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <ButtonLink href="/financing#apply">Apply for financing</ButtonLink>
+                  <ButtonLink href="/financing" variant="secondary">
+                    How financing works
+                  </ButtonLink>
+                </div>
+                <p className="mt-5 text-xs leading-5 text-white/50">
+                  Subject to lender approval. Your exact monthly payment is confirmed in writing before
+                  you sign.
+                </p>
+              </div>
+              <ul className="grid gap-4">
+                <li className="flex gap-4 rounded-[1.5rem] bg-white/8 p-5 ring-1 ring-white/12">
+                  <CalendarCheck size={28} weight="duotone" className="mt-0.5 shrink-0 text-[var(--solar-lime)]" />
+                  <span>
+                    <span className="block font-semibold">12–36 monthly installments</span>
+                    <span className="mt-1 block text-sm leading-6 text-white/65">
+                      Spread the project cost into payments your budget can carry.
+                    </span>
+                  </span>
+                </li>
+                <li className="flex gap-4 rounded-[1.5rem] bg-white/8 p-5 ring-1 ring-white/12">
+                  <Bank size={28} weight="duotone" className="mt-0.5 shrink-0 text-[var(--solar-lime)]" />
+                  <span>
+                    <span className="block font-semibold">Available nationwide</span>
+                    <span className="mt-1 block text-sm leading-6 text-white/65">
+                      Homes and businesses in all 36 states and the FCT can apply.
+                    </span>
+                  </span>
+                </li>
+                <li className="flex gap-4 rounded-[1.5rem] bg-white/8 p-5 ring-1 ring-white/12">
+                  <IdentificationCard size={28} weight="duotone" className="mt-0.5 shrink-0 text-[var(--solar-lime)]" />
+                  <span>
+                    <span className="block font-semibold">Apply online with your BVN</span>
+                    <span className="mt-1 block text-sm leading-6 text-white/65">
+                      A short form starts your review — no commitment until you accept an offer.
+                    </span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* Project image gallery */}

@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/solar-maintenance", priority: 0.85, changeFrequency: "monthly" },
     { path: "/solar-installation-ogun-state", priority: 0.9, changeFrequency: "monthly" },
     { path: "/projects", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/financing", priority: 0.9, changeFrequency: "monthly" },
     { path: "/our-blog", priority: 0.7, changeFrequency: "weekly" },
     { path: "/contact-us", priority: 0.8, changeFrequency: "monthly" },
     { path: "/store", priority: 0.8, changeFrequency: "daily" },

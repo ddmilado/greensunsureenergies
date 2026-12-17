@@ -116,6 +116,11 @@ export const faqPageItems = [
     answer:
       "You can contact us via WhatsApp or phone to register for our hands-on certified solar technician training course. We hold regular classes in Warri, Delta State.",
   },
+  {
+    question: "Can I pay for my solar project in installments?",
+    answer:
+      "Yes. Green Sunsure offers solar financing of 12–36 months, available to applicants anywhere in Nigeria (subject to lender approval). Apply online with your BVN on our financing page, and if approved you'll repay monthly while enjoying your system from day one.",
+  },
 ];
 
 export const navItems = [
@@ -124,6 +129,7 @@ export const navItems = [
   { label: "Services", href: "/services" },
   { label: "Store", href: "/store" },
   { label: "Projects", href: "/projects" },
+  { label: "Financing", href: "/financing" },
   { label: "Training", href: "/training" },
   { label: "Solar Calculator", href: "/solar-calculator" },
   { label: "Contact", href: "/contact-us" },
@@ -469,7 +475,7 @@ export const faqItems = [
   {
     question: "Can I finance my solar system?",
     answer:
-      "Yes! We provide flexible payment plans including 12–36 month installment options and partnership with green energy financiers.",
+      "Yes! We offer solar financing with 12–36 month installment plans, available anywhere in Nigeria subject to lender approval. You can apply online with your BVN on our financing page (/financing).",
   },
   {
     question: "What areas in Nigeria do you serve?",
@@ -479,7 +485,7 @@ export const faqItems = [
   {
     question: "Can I pay for my solar package in installments?",
     answer:
-      "Yes! We offer flexible payment terms with custom installment structures for verified residential and commercial clients in Warri and Delta State.",
+      "Yes! Approved residential and commercial clients across Nigeria can pay in monthly installments over 12–36 months. Apply on our financing page (/financing) — you'll receive your exact monthly payment in writing before signing.",
   },
   {
     question: "Do I get a warranty?",

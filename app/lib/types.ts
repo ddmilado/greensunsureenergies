@@ -165,3 +165,42 @@ export type Lead = {
   created_at: string;
   updated_at: string;
 };
+
+// ---------- financing applications ----------
+export type FinancingStatus = "new" | "under_review" | "contacted" | "approved" | "declined";
+
+export type FinancingApplication = {
+  id: string;
+  reference_code: string;
+  status: FinancingStatus;
+  full_name: string;
+  email: string;
+  phone: string;
+  date_of_birth: string;
+  bvn: string;
+  address_line: string;
+  city: string;
+  state: string;
+  lga: string | null;
+  installation_address: string | null;
+  property_type: "home" | "business" | "industrial";
+  system_description: string | null;
+  amount_requested_kobo: number;
+  preferred_tenure_months: number;
+  down_payment_kobo: number | null;
+  employment_type: "employed" | "self_employed" | "business_owner" | "other";
+  employer_name: string | null;
+  job_title: string | null;
+  monthly_income_kobo: number;
+  bank_name: string | null;
+  bank_account_number: string | null;
+  notes: string | null;
+  consent_at: string;
+  admin_notes: string | null;
+  source: string | null;
+  page_path: string | null;
+  meta: Record<string, unknown>;
+  user_id: string | null;
+  created_at: string;
+  updated_at: string;
+};

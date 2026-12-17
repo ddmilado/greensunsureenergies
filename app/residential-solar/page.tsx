@@ -76,7 +76,7 @@ export default function ResidentialSolarPage() {
         {
           question: "Do you offer payment plans?",
           answer:
-            "We partner with financing providers for customers who qualify. Ask the team about current options during your quote.",
+            "Yes — we partner with financing providers so qualifying customers can pay in monthly installments over 12–36 months, anywhere in Nigeria. You can apply online with your BVN on our financing page (/financing).",
         },
       ]}
     />

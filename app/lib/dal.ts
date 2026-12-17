@@ -549,3 +549,15 @@ export async function listLeads(opts?: { status?: import("./types").LeadStatus; 
   if (error) throw error;
   return (data ?? []) as import("./types").Lead[];
 }
+
+// ---------- financing applications (admin) ----------
+
+export async function listFinancingApplications(opts?: { status?: import("./types").FinancingStatus }) {
+  await requireAdmin();
+  const admin = createAdminClient();
+  let q = admin.from("financing_applications").select("*").order("created_at", { ascending: false });
+  if (opts?.status) q = q.eq("status", opts.status);
+  const { data, error } = await q;
+  if (error) throw error;
+  return (data ?? []) as import("./types").FinancingApplication[];
+}

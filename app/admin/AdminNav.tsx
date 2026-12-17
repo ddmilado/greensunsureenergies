@@ -30,6 +30,7 @@ const sections = [
     label: "Inbox",
     items: [
       { href: "/admin/leads", label: "Leads", icon: "M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.9 8.9 0 0 1-3.9-.9L3 20l1.2-5.1a8.1 8.1 0 0 1-.9-3.4A8.4 8.4 0 0 1 11.8 3a8.4 8.4 0 0 1 9.2 8.5Z" },
+      { href: "/admin/financing", label: "Financing", icon: "M3 6h18v12H3zM3 10h18M7 15h4" },
       { href: "/admin/messages", label: "Messages", icon: "M3 5h18v14H3V5Zm.5 2 8.5 6 8.5-6" },
     ],
   },
