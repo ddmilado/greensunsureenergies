@@ -99,9 +99,10 @@ export function HeroScrub() {
         }
       }
 
-      // Slow push-in across the whole act.
+      // Slow push-in across the whole act. The current film is a locked-off
+      // installers shot, so the push-in carries the dolly motion.
       if (mediaRef.current) {
-        mediaRef.current.style.transform = `scale(${1.04 + p * 0.1})`;
+        mediaRef.current.style.transform = `scale(${1.02 + p * 0.17})`;
       }
 
       // Cue 1: headline dissolves as the flight begins.
