@@ -79,7 +79,7 @@ const CACHED_ANSWERS: Record<string, string> = {
   "What areas do you cover?":
     "We cover Warri, Delta State, Effurun, Udu, Benin and all of Nigeria from our Warri base. [Contact us](/contact-us).",
   "Do you offer payment plans?":
-    "Yes — solar financing over 12–36 monthly installments, available anywhere in Nigeria subject to approval. [Apply for financing](/financing#apply) or [see how it works](/financing).",
+    "Yes — pay small small! Solar financing over 12–36 monthly installments, available anywhere in Nigeria subject to approval. [Apply for financing](/financing#apply) or [see how it works](/financing).",
 };
 
 export function ChatBot() {

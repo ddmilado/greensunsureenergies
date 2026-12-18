@@ -18,14 +18,14 @@ import { site } from "../data/site";
 import { breadcrumbsJsonLd } from "../data/jsonLd";
 
 export const metadata: Metadata = {
-  title: "Solar Financing & Installment Plans | Green Sunsure Energy",
+  title: "Pay Small Small Solar Financing | Green Sunsure Energy",
   description:
-    "Apply for solar financing anywhere in Nigeria and pay for your home or business solar system in monthly installments over 12–36 months, subject to approval.",
+    "Pay small small for your solar system: apply for financing anywhere in Nigeria and repay in monthly installments over 12–36 months, subject to approval.",
   alternates: { canonical: "/financing" },
   openGraph: {
-    title: "Solar Financing & Installment Plans | Green Sunsure Energy",
+    title: "Pay Small Small Solar Financing | Green Sunsure Energy",
     description:
-      "You don't have to pay for your solar system all upfront. Apply online with your BVN and pay in monthly installments over 12–36 months, nationwide in Nigeria.",
+      "Solar now, pay small small. Apply online with your BVN and spread the cost over 12–36 monthly installments, anywhere in Nigeria.",
     url: "https://www.greensunsurenergy.com/financing",
     type: "website",
   },
@@ -100,9 +100,9 @@ export default function FinancingPage() {
     <main id="main" className="overflow-x-clip">
       <JsonLd data={breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Financing", path: "/financing" }])} />
       <PageHero
-        title="Solar now. Pay in installments."
+        title="Pay small small. Power now."
         kicker="Solar financing"
-        text="Don't let the upfront cost stop your project. Apply for financing anywhere in Nigeria and spread the cost of your solar system over 12–36 monthly installments, subject to approval."
+        text="Don't let the upfront cost stop your project. Apply for financing anywhere in Nigeria and pay small small — spread the cost over 12–36 monthly installments, subject to approval."
         image="/assets/solar1-Bl0Gsz9o.jpg"
       />
 
@@ -111,7 +111,7 @@ export default function FinancingPage() {
         <SectionHeading eyebrow="How it works" title="From application to installation, in four steps.">
           <p>
             Apply with your BVN, get verified, review your offer in writing, then enjoy power while you pay
-            monthly.
+            small small, monthly.
           </p>
         </SectionHeading>
         <div className="mx-auto mt-14 grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-4">

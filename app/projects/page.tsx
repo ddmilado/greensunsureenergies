@@ -89,12 +89,12 @@ export default function ProjectsPage() {
                   Solar financing — now available
                 </p>
                 <h2 className="mt-4 max-w-2xl text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-5xl">
-                  Love a project like these? Pay for it in installments.
+                  Love a project like these? Pay small small.
                 </h2>
                 <p className="mt-5 max-w-2xl text-base leading-7 text-white/70 md:text-lg">
                   You don&rsquo;t have to pay for your solar system all upfront. Apply for financing and,
-                  if you&rsquo;re approved, start enjoying uninterrupted power right away while you repay
-                  monthly over 12–36 months. Financing is available to applicants anywhere in Nigeria.
+                  if you&rsquo;re approved, start enjoying uninterrupted power right away while you pay
+                  small small over 12–36 monthly installments. Financing is available to applicants anywhere in Nigeria.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <ButtonLink href="/financing#apply">Apply for financing</ButtonLink>

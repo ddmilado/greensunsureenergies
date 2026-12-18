@@ -119,7 +119,7 @@ export const faqPageItems = [
   {
     question: "Can I pay for my solar project in installments?",
     answer:
-      "Yes. Green Sunsure offers solar financing of 12–36 months, available to applicants anywhere in Nigeria (subject to lender approval). Apply online with your BVN on our financing page, and if approved you'll repay monthly while enjoying your system from day one.",
+      "Yes — pay small small! Green Sunsure offers solar financing over 12–36 months, available anywhere in Nigeria (subject to lender approval). Apply online with your BVN on our financing page, and if approved you'll repay monthly while enjoying your system from day one.",
   },
 ];
 
@@ -475,7 +475,7 @@ export const faqItems = [
   {
     question: "Can I finance my solar system?",
     answer:
-      "Yes! We offer solar financing with 12–36 month installment plans, available anywhere in Nigeria subject to lender approval. You can apply online with your BVN on our financing page (/financing).",
+      "Yes — pay small small! We offer solar financing with 12–36 month installment plans, available anywhere in Nigeria subject to lender approval. You can apply online with your BVN on our financing page (/financing).",
   },
   {
     question: "What areas in Nigeria do you serve?",
@@ -485,7 +485,7 @@ export const faqItems = [
   {
     question: "Can I pay for my solar package in installments?",
     answer:
-      "Yes! Approved residential and commercial clients across Nigeria can pay in monthly installments over 12–36 months. Apply on our financing page (/financing) — you'll receive your exact monthly payment in writing before signing.",
+      "Yes — pay small small! Approved residential and commercial clients across Nigeria can repay in monthly installments over 12–36 months. Apply on our financing page (/financing) — you'll receive your exact monthly payment in writing before signing.",
   },
   {
     question: "Do I get a warranty?",

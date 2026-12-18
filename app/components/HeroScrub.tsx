@@ -215,9 +215,13 @@ export function HeroScrub() {
           style={scrubbing ? { opacity: 0 } : undefined}
         >
           <div className="mx-auto w-full max-w-6xl">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-950/70 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-emerald-300 backdrop-blur-md">
+              <span className="size-1.5 rounded-full bg-emerald-300 animate-pulse" aria-hidden="true" />
+              Financing available — pay small small, 12–36 months
+            </p>
             <p className="max-w-xl text-balance text-lg font-medium leading-relaxed text-white/92 md:text-xl">
               Professional solar installations, battery backup, and 24/7 maintenance for homes and
-              businesses across Nigeria. Pay upfront or in installments.
+              businesses across Nigeria. Pay upfront, or pay small small in monthly installments.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ButtonLink href="/solar-calculator" variant="primary">
