@@ -100,7 +100,13 @@ const FinancingApplicationSchema = z
     registered_business_name: z.preprocess(emptyToNull, z.string().max(200).trim().nullable()),
     nature_of_business: z.preprocess(emptyToNull, z.string().max(200).trim().nullable()),
     tax_id_number: z.preprocess(
-      (v) => (typeof v === "string" && v.replace(/[\s-]/g, "") === "" ? null : digitsOnly(v)),
+      // Absent on the salary-earner branch (field not rendered) — treat
+      // undefined/blank as null, not as a malformed string.
+      (v) => {
+        if (v === "" || v === undefined || v === null) return null;
+        const digits = digitsOnly(v);
+        return typeof digits === "string" && digits === "" ? null : digits;
+      },
       z.string().regex(/^\d{10,13}$/, "Enter a valid Tax ID / TIN number.").nullable(),
     ),
     // --- salary-earner branch ---
@@ -253,7 +259,12 @@ export async function submitFinancingApplicationAction(
   );
   const parsed = FinancingApplicationSchema.safeParse(scalars);
   if (!parsed.success) {
-    return { errors: parsed.error.flatten().fieldErrors };
+    return {
+      errors: parsed.error.flatten().fieldErrors,
+      // Always surface a visible message: field errors for fields in the
+      // unselected applicant branch would otherwise fail silently.
+      message: "Please check the highlighted fields and try again.",
+    };
   }
   const d = parsed.data;
 
