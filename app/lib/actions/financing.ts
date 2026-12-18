@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { createAdminClient, createServerClient_ } from "../supabase/server";
 import { getSessionUser } from "../dal";
+import { checkEmailAddress, type EmailCheckResult } from "../email-check";
 import {
   APPLICANT_TYPES,
   FINANCING_DOCUMENTS,
@@ -250,6 +251,20 @@ async function uploadDocuments(
   return documents;
 }
 
+/**
+ * Live (on-blur) email sanity check for the form: disposable domains,
+ * mistyped popular domains and non-existent domains are reported
+ * immediately so the applicant can correct them before submitting.
+ * Free DNS checks only — proves the domain can receive mail.
+ */
+export async function checkEmailAction(email: string): Promise<EmailCheckResult> {
+  const value = typeof email === "string" ? email.trim() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    return { status: "unknown", message: "" };
+  }
+  return checkEmailAddress(value);
+}
+
 export async function submitFinancingApplicationAction(
   _prev: FinancingFormState | undefined,
   formData: FormData,
@@ -267,6 +282,22 @@ export async function submitFinancingApplicationAction(
     };
   }
   const d = parsed.data;
+
+  // Free existence sanity checks (MX/disposable/typo) on both email
+  // fields. Only confident failures block; DNS-inconclusive fails open.
+  const emailErrors: Record<string, string[]> = {};
+  const emailCheck = await checkEmailAddress(d.email);
+  if (emailCheck.status === "invalid") emailErrors.email = [emailCheck.message];
+  if (d.official_email) {
+    const workCheck = await checkEmailAddress(d.official_email);
+    if (workCheck.status === "invalid") emailErrors.official_email = [workCheck.message];
+  }
+  if (Object.keys(emailErrors).length > 0) {
+    return {
+      errors: emailErrors,
+      message: "Please check your email address and try again.",
+    };
+  }
 
   const { files, errors: docErrors } = validateDocuments(formData, d.applicant_type);
   if (Object.keys(docErrors).length > 0) {

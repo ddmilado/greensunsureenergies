@@ -2,7 +2,11 @@
 
 import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { Camera, CheckCircle, UploadSimple } from "@phosphor-icons/react";
-import { submitFinancingApplicationAction, type FinancingFormState } from "../lib/actions/financing";
+import {
+  checkEmailAction,
+  submitFinancingApplicationAction,
+  type FinancingFormState,
+} from "../lib/actions/financing";
 import {
   APPLICANT_TYPE_LABELS,
   FINANCING_DOCUMENTS,
@@ -176,6 +180,24 @@ export function FinancingApplicationForm() {
     undefined,
   );
   const [applicantType, setApplicantType] = useState<ApplicantType | "">("");
+  // Instant (on-blur) email feedback from the free MX/disposable check.
+  const [emailFeedback, setEmailFeedback] = useState<{ status: string; message: string } | null>(null);
+  const [workEmailFeedback, setWorkEmailFeedback] = useState<{ status: string; message: string } | null>(null);
+  const handleEmailBlur = async (
+    e: React.FocusEvent<HTMLInputElement>,
+    set: React.Dispatch<React.SetStateAction<{ status: string; message: string } | null>>,
+  ) => {
+    const value = e.target.value.trim();
+    if (!value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      set(null);
+      return;
+    }
+    try {
+      set(await checkEmailAction(value));
+    } catch {
+      set(null);
+    }
+  };
   const errors = state?.errors ?? {};
   const isBusiness = applicantType === "business";
   const isSalary = applicantType === "salary_earner";
@@ -240,8 +262,31 @@ export function FinancingApplicationForm() {
             <input className="form-field" name="full_name" autoComplete="name" placeholder="As it appears on your BVN / bank account" required />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Email *" error={errors.email}>
-              <input className="form-field" name="email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="you@example.com" required />
+            <Field
+              label="Email *"
+              hint={
+                emailFeedback?.status === "valid"
+                  ? "This email domain looks valid."
+                  : undefined
+              }
+              error={
+                emailFeedback?.status === "invalid"
+                  ? [emailFeedback.message]
+                  : errors.email
+              }
+            >
+              <input
+                className="form-field"
+                name="email"
+                type="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                placeholder="you@example.com"
+                required
+                onBlur={(e) => void handleEmailBlur(e, setEmailFeedback)}
+              />
             </Field>
             <Field label="Phone (WhatsApp preferred) *" error={errors.phone}>
               <input className="form-field" name="phone" type="tel" autoComplete="tel" placeholder="0803 000 0000" required />
@@ -389,8 +434,31 @@ export function FinancingApplicationForm() {
                 </Field>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
-                <Field label="Official / Work Email Address *" error={errors.official_email}>
-                  <input className="form-field" name="official_email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="you@company.com" required />
+                <Field
+                  label="Official / Work Email Address *"
+                  hint={
+                    workEmailFeedback?.status === "valid"
+                      ? "This email domain looks valid."
+                      : undefined
+                  }
+                  error={
+                    workEmailFeedback?.status === "invalid"
+                      ? [workEmailFeedback.message]
+                      : errors.official_email
+                  }
+                >
+                  <input
+                    className="form-field"
+                    name="official_email"
+                    type="email"
+                    autoComplete="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    placeholder="you@company.com"
+                    required
+                    onBlur={(e) => void handleEmailBlur(e, setWorkEmailFeedback)}
+                  />
                 </Field>
                 <Field label="Job Title / Position *" error={errors.job_title}>
                   <input className="form-field" name="job_title" placeholder="e.g. Operations Manager" required />
