@@ -111,7 +111,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
   );
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd
         data={[
           breadcrumbsJsonLd([
@@ -157,7 +157,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
         {project.cover_image && (
           <Reveal>
             <div className="mx-auto -mt-12 max-w-6xl px-4 md:px-8">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-[var(--surface)] shadow-[0_32px_120px_rgba(3,30,48,0.18)]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[1.25rem] bg-[var(--surface)] shadow-[0_32px_120px_rgba(3,30,48,0.18)]">
                 <Image
                   src={project.cover_image}
                   alt={project.title}
@@ -177,7 +177,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
               className="prose-sunsure text-[var(--ink-700)]"
               dangerouslySetInnerHTML={{ __html: html || "<p>This case study is being written. Check back soon.</p>" }}
             />
-            <aside className="h-fit rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+            <aside className="h-fit rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
               <div className="rounded-[1.6rem] bg-white p-6 dark:bg-[var(--shell)]">
                 <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--brand-blue)]">
                   Project specs
@@ -225,7 +225,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
               <h2 className="text-2xl font-semibold tracking-[-0.04em] md:text-3xl">More Green Sunsure projects</h2>
               <ul className="mt-10 grid gap-5 md:grid-cols-3">
                 {related.map((p) => (
-                  <li key={p.id} className="rounded-[2rem] bg-white/8 p-1.5 ring-1 ring-white/12">
+                  <li key={p.id} className="rounded-[1.25rem] bg-white/8 p-1.5 ring-1 ring-white/12">
                     <Link href={`/projects/${p.slug}`} className="block overflow-hidden rounded-[1.6rem]">
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface)]">
                         {p.cover_image ? (

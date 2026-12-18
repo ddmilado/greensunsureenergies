@@ -16,7 +16,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
       {projects.map((project, index) => (
         <article
           key={project.id}
-          className={`group relative overflow-hidden rounded-[2.5rem] bg-white/8 ring-1 ring-white/12 ${
+          className={`group relative overflow-hidden rounded-[1.25rem] bg-white/8 ring-1 ring-white/12 ${
             index === 0 ? "md:col-span-2" : ""
           }`}
         >

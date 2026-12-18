@@ -39,17 +39,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (product.warranty_yrs != null) specs.push({ label: "Warranty", value: `${product.warranty_yrs} years` });
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <section className="px-4 pt-32 md:px-8 md:pt-40">
         <div className="mx-auto max-w-7xl">
           <div className="mt-8 grid gap-10 lg:grid-cols-2">
             {/* Gallery */}
             <div className="grid gap-3">
               {images.length === 0 ? (
-                <div className="aspect-square w-full rounded-[2rem] bg-[var(--mist)]" />
+                <div className="aspect-square w-full rounded-[1.25rem] bg-[var(--mist)]" />
               ) : (
                 <>
-                  <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-[var(--mist)]">
+                  <div className="relative aspect-square overflow-hidden rounded-[1.25rem] bg-[var(--mist)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={images[0].url}

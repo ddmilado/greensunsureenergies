@@ -108,7 +108,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   const html = post.body ? renderMarkdown(post.body) : "";
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd
         data={[
           breadcrumbsJsonLd([
@@ -156,7 +156,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         {post.cover_image && (
           <Reveal>
             <div className="mx-auto -mt-12 max-w-5xl px-4 md:px-8">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-[var(--surface)] shadow-[0_32px_120px_rgba(3,30,48,0.18)]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[1.25rem] bg-[var(--surface)] shadow-[0_32px_120px_rgba(3,30,48,0.18)]">
                 <Image
                   src={post.cover_image}
                   alt={post.title}
@@ -183,7 +183,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
               <h2 className="text-2xl font-semibold tracking-[-0.04em] md:text-3xl">Keep reading</h2>
               <ul className="mt-10 grid gap-5 md:grid-cols-2">
                 {related.map((p) => (
-                  <li key={p.id} className="rounded-[2rem] bg-white/8 p-1.5 ring-1 ring-white/12">
+                  <li key={p.id} className="rounded-[1.25rem] bg-white/8 p-1.5 ring-1 ring-white/12">
                     <Link href={`/our-blog/${p.slug}`} className="flex h-full flex-col rounded-[1.6rem] bg-white/[0.04] p-7 transition hover:bg-white/[0.08]">
                       <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--solar-lime)]">
                         {p.category ?? "Article"}

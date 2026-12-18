@@ -7,7 +7,7 @@ import { JsonLd } from "./components/JsonLd";
 import { ProcessStack } from "./components/ProcessStack";
 import { Reveal } from "./components/Reveal";
 import { ScrollChoreography } from "./components/ScrollChoreography";
-import { HeroVideo } from "./components/HeroVideo";
+import { HeroScrub } from "./components/HeroScrub";
 import { SectionHeading } from "./components/SectionHeading";
 import { ServiceBento } from "./components/ServiceBento";
 import {
@@ -42,79 +42,27 @@ export const revalidate = 60;
 
 export default function Home() {
   return (
-    <main id="main" className="home-refresh w-full max-w-full overflow-x-hidden">
+    <main id="main" className="home-refresh w-full max-w-full overflow-x-clip">
       <JsonLd data={[faqJsonLd(), ...serviceListJsonLd()]} />
       <ScrollChoreography />
 
-      {/* Hero section */}
-      <section className="refresh-hero relative flex min-h-[100dvh] items-center overflow-hidden bg-[var(--surface)] px-4 pt-20 text-white md:px-8 md:pt-24">
-        <HeroVideo />
-
-        <div className="relative z-10 mx-auto w-full max-w-6xl py-8 md:py-12">
-          <Reveal>
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="hud-pill border-emerald-400/30 text-emerald-300">
-                <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-                GREEN SUNSURE ENERGY
-              </span>
-              <span className="inline-flex rounded-full border border-white/12 bg-white/6 px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-white/70 backdrop-blur-md">
-                Warri · Delta State · Nationwide
-              </span>
-            </div>
-
-            <h1 className="max-w-4xl text-balance text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-[-0.04em] [text-shadow:0_3px_24px_rgba(0,0,0,0.7)]">
-              Reliable Solar Power.<br />
-              <span className="text-emerald-300">
-                Zero Generator Stress.
-              </span>
-            </h1>
-
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg [text-shadow:0_1px_16px_rgba(0,0,0,0.6)]">
-              Professional solar installations, battery backups, and 24/7 maintenance for homes and businesses in Warri and across Nigeria.
-            </p>
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <ButtonLink href="/solar-calculator" variant="primary" >
-                Instant Solar Calculator
-              </ButtonLink>
-              <ButtonLink href={site.phoneHref} variant="secondary">
-                Call {site.phone}
-              </ButtonLink>
-            </div>
-
-            <div className="hero-proof" aria-label="Our service commitments">
-              <span><CheckCircle size={18} /> Designed around your needs</span>
-              <span><CheckCircle size={18} /> Professional installation</span>
-              <span><CheckCircle size={18} /> Local aftercare</span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* Scroll-scrubbed hero */}
+      <HeroScrub />
 
       {/* Value statement */}
       <section className="px-4 py-24 md:px-8 md:py-36">
         <SectionHeading eyebrow="Energy that works" title="Power for a more comfortable day.">
           <p>{aboutCopy.intro}</p>
         </SectionHeading>
-        <div className="mx-auto mt-14 grid max-w-7xl gap-5 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-7xl gap-x-10 gap-y-10 md:grid-cols-3">
           {valueCards.map((card, index) => {
             const Icon = card.icon;
             return (
               <Reveal key={card.title} delay={index * 0.06}>
-                <article className="value-tile group h-full rounded-[2.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
-                  <div className="relative h-full overflow-hidden rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
-                    {index === 1 && (
-                      <div className="absolute -bottom-10 -right-10 h-52 w-52 rounded-full bg-[var(--energy-cyan)] opacity-[0.06] blur-3xl" />
-                    )}
-                    {index === 2 && (
-                      <div className="absolute -bottom-8 -right-8 h-44 w-44 rounded-full bg-[var(--solar-lime)] opacity-[0.06] blur-3xl" />
-                    )}
-                    <span className="grid size-14 place-items-center rounded-2xl bg-[var(--mist)] text-[var(--brand-blue-dark)] dark:text-[var(--solar-lime)]">
-                      <Icon size={30} weight="duotone" />
-                    </span>
-                    <h3 className="mt-8 text-2xl font-semibold tracking-[-0.04em]">{card.title}</h3>
-                    <p className="mt-4 text-base leading-7 text-[var(--ink-600)]">{card.text}</p>
-                  </div>
+                <article className="border-t-2 border-[var(--ink-950)] pt-6 dark:border-white/80">
+                  <Icon size={26} weight="duotone" className="text-[var(--brand-green-dark)] dark:text-[var(--solar-lime)]" />
+                  <h3 className="mt-5 text-[1.35rem] font-semibold tracking-[-0.03em]">{card.title}</h3>
+                  <p className="mt-3 max-w-[38ch] text-[15px] leading-6 text-[var(--ink-600)]">{card.text}</p>
                 </article>
               </Reveal>
             );
@@ -140,15 +88,15 @@ export default function Home() {
         <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
           {packages.map((pkg, idx) => (
             <Reveal key={pkg.id} delay={idx * 0.1}>
-              <article className="package-tile flex h-full flex-col overflow-hidden rounded-[2.5rem] bg-white p-2 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_34px_100px_rgba(0,100,50,0.08)] dark:bg-[var(--shell)]">
-                <div className="relative aspect-video w-full overflow-hidden rounded-[2.1rem] bg-[var(--mist)]">
+              <article className="package-tile flex h-full flex-col overflow-hidden rounded-[1.25rem] bg-white ring-1 ring-[var(--line)] transition duration-300 hover:-translate-y-1 dark:bg-[var(--shell)]">
+                <div className="relative aspect-video w-full overflow-hidden bg-[var(--mist)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={pkg.image} alt={pkg.name} className="h-full w-full object-cover" />
                   <div className="absolute left-4 top-4 rounded-full bg-[var(--surface)] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white">
                     {pkg.slug === 'lite' ? 'Basic Power' : 'Full Backup'}
                   </div>
                 </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-2xl font-bold tracking-[-0.03em] text-[var(--ink-950)] sm:text-3xl">{pkg.name}</h3>
                   <p className="package-description mt-2 text-sm text-[var(--ink-600)]">{pkg.description}</p>
                   <div className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-y border-[var(--line)] py-4">
@@ -200,27 +148,29 @@ export default function Home() {
         <SectionHeading eyebrow="Why choose us" title="Power you can trust, comfort you can feel.">
           <p className="text-white/70 font-medium">We do not just install solar systems. We deliver long-lasting energy freedom for homes and businesses.</p>
         </SectionHeading>
-        <div className="mx-auto mt-14 grid max-w-7xl gap-5 lg:grid-cols-2">
+        <div className="mx-auto mt-14 grid max-w-7xl gap-x-12 lg:grid-cols-2">
           {whyChooseUs.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.05}>
-              <article data-float-card className="rounded-[2.25rem] bg-white/8 p-1.5 ring-1 ring-white/12">
-                <div className="rounded-[1.85rem] bg-white/[0.06] p-7">
-                  <CheckCircle size={30} weight="duotone" className="text-[var(--solar-lime)]" />
-                  <h3 className="mt-7 text-2xl font-semibold tracking-[-0.04em]">{item.title}</h3>
-                  <p className="mt-4 text-base leading-7 text-white/68">{item.text}</p>
-                </div>
+              <article data-float-card className="border-t border-white/15 py-7">
+                <h3 className="flex items-baseline gap-3 text-[1.45rem] font-semibold tracking-[-0.03em]">
+                  <span className="tnum font-mono text-[12px] font-semibold text-[var(--solar-lime)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-[52ch] pl-8 text-[15px] leading-7 text-white/68">{item.text}</p>
               </article>
             </Reveal>
           ))}
         </div>
-        <div className="mx-auto mt-12 grid max-w-7xl gap-3 md:grid-cols-4">
+        <div className="mx-auto mt-10 flex max-w-7xl flex-wrap gap-x-8 gap-y-3 border-t border-white/12 pt-7">
           {featureList.map((feature) => {
             const Icon = feature.icon;
             return (
-              <div key={feature.title} className="flex items-center gap-3 rounded-xl md:rounded-full border border-white/10 bg-white/6 px-4 py-3 text-sm text-white/72">
-                <Icon size={19} className="shrink-0 text-[var(--solar-lime)]" />
+              <span key={feature.title} className="inline-flex items-center gap-2.5 text-[13px] font-medium text-white/75">
+                <Icon size={18} className="shrink-0 text-[var(--solar-lime)]" />
                 {feature.title}
-              </div>
+              </span>
             );
           })}
         </div>
@@ -231,11 +181,11 @@ export default function Home() {
         <SectionHeading eyebrow="Recent projects" title="Installed locally. Built to last.">
           <p>See our latest installations across Warri, Delta State — from residential rooftops to commercial hotels and industrial plants.</p>
         </SectionHeading>
-        <div className="mx-auto mt-14 grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-7xl gap-4 md:grid-cols-2 lg:grid-cols-3">
           {projects.slice(0, 6).map((project, index) => (
             <Reveal key={project.title} delay={index * 0.06}>
-              <article className={`project-tile group relative overflow-hidden rounded-[2.5rem] bg-white ring-1 ring-[var(--line)] dark:bg-[var(--shell)]`}>
-                <div className={`relative w-full overflow-hidden bg-[var(--mist)] aspect-[4/3]`}>
+              <article className="project-tile group relative overflow-hidden rounded-[1.25rem] ring-1 ring-[var(--line)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--mist)]">
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -247,11 +197,11 @@ export default function Home() {
                   <div className="absolute left-5 top-5 inline-flex rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur-md">
                     {project.category}
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-                    <h3 className="line-clamp-2 text-2xl font-semibold tracking-[-0.04em] text-white md:text-2xl">
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <h3 className="line-clamp-2 text-lg font-semibold tracking-[-0.03em] text-white">
                       {project.title}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/78">
+                    <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-white/78">
                       {project.text}
                     </p>
                   </div>
@@ -270,24 +220,22 @@ export default function Home() {
         <SectionHeading eyebrow="Our team" title="Meet the people behind your power.">
           <p>Meet the certified engineers and technicians behind every successful Green Sunsure installation.</p>
         </SectionHeading>
-        <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-7xl gap-x-8 gap-y-12 md:grid-cols-3">
           {teamMembers.map((member, index) => (
             <Reveal key={member.name} delay={index * 0.1}>
-              <article className="team-tile group overflow-hidden rounded-[2.5rem] bg-white p-2 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] bg-[var(--mist)]">
+              <article className="group">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] bg-[var(--mist)]">
                   <Image
                     src={member.image}
                     alt={member.name}
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover transition duration-700 group-hover:scale-105"
+                    className="object-cover transition duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="p-6 sm:p-7">
-                  <h3 className="text-xl font-bold tracking-[-0.03em] text-[var(--ink-950)]">{member.name}</h3>
-                  <p className="mt-1 text-sm font-medium text-[var(--brand-green)]">{member.role}</p>
-                  <p className="mt-3 text-sm leading-6 text-[var(--ink-600)]">{member.description}</p>
-                </div>
+                <h3 className="mt-5 text-lg font-semibold tracking-[-0.03em] text-[var(--ink-950)]">{member.name}</h3>
+                <p className="mt-0.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--brand-green-dark)]">{member.role}</p>
+                <p className="mt-3 max-w-[42ch] text-sm leading-6 text-[var(--ink-600)]">{member.description}</p>
               </article>
             </Reveal>
           ))}
@@ -299,34 +247,23 @@ export default function Home() {
         <SectionHeading eyebrow="Certifications" title="Trusted, accredited, and certified.">
           <p className="text-white/70">Green Sunsure Energy meets national and international standards for solar installation and renewable energy consulting.</p>
         </SectionHeading>
-        <div className="mx-auto mt-14 grid max-w-7xl gap-6 md:grid-cols-3">
-          <Reveal delay={0}>
-            <div className="flex flex-col items-center text-center rounded-[2.25rem] bg-white/8 p-8 ring-1 ring-white/12">
-              <span className="grid size-16 place-items-center rounded-2xl bg-[var(--solar-lime)]/15">
-                <Certificate size={32} weight="duotone" className="text-[var(--solar-lime)]" />
-              </span>
-              <h3 className="mt-6 text-xl font-bold">NERC Accredited</h3>
-              <p className="mt-3 text-sm leading-6 text-white/68">Licensed by the Nigerian Electricity Regulatory Commission for solar installation and energy consulting.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <div className="flex flex-col items-center text-center rounded-[2.25rem] bg-white/8 p-8 ring-1 ring-white/12">
-              <span className="grid size-16 place-items-center rounded-2xl bg-[var(--solar-lime)]/15">
-                <SealCheck size={32} weight="duotone" className="text-[var(--solar-lime)]" />
-              </span>
-              <h3 className="mt-6 text-xl font-bold">ISO Certified</h3>
-              <p className="mt-3 text-sm leading-6 text-white/68">Compliant with international quality management standards for solar engineering and project delivery.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <div className="flex flex-col items-center text-center rounded-[2.25rem] bg-white/8 p-8 ring-1 ring-white/12">
-              <span className="grid size-16 place-items-center rounded-2xl bg-[var(--solar-lime)]/15">
-                <CheckCircle size={32} weight="duotone" className="text-[var(--solar-lime)]" />
-              </span>
-              <h3 className="mt-6 text-xl font-bold">5-Year Warranty</h3>
-              <p className="mt-3 text-sm leading-6 text-white/68">Every installation comes with a 5-year workmanship warranty. Products carry 2-5 year manufacturer warranties.</p>
-            </div>
-          </Reveal>
+        <div className="mx-auto mt-14 grid max-w-7xl md:grid-cols-3">
+          {[
+            { icon: Certificate, title: "NERC Accredited", text: "Licensed by the Nigerian Electricity Regulatory Commission for solar installation and energy consulting." },
+            { icon: SealCheck, title: "ISO Certified", text: "Compliant with international quality management standards for solar engineering and project delivery." },
+            { icon: CheckCircle, title: "5-Year Warranty", text: "Every installation comes with a 5-year workmanship warranty. Products carry 2-5 year manufacturer warranties." },
+          ].map((cert, index) => {
+            const Icon = cert.icon;
+            return (
+              <Reveal key={cert.title} delay={index * 0.06}>
+                <div className={`border-t border-white/15 py-8 md:px-8 md:py-2 ${index > 0 ? "md:border-l" : "md:pl-0"}`}>
+                  <Icon size={28} weight="duotone" className="text-[var(--solar-lime)]" />
+                  <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em]">{cert.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/65">{cert.text}</p>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
         <div className="mx-auto mt-12 max-w-3xl text-center">
           <p className="text-sm text-white/50">All systems installed by certified engineers adhering strictly to national and international safety regulations.</p>
@@ -353,7 +290,7 @@ export default function Home() {
         <div className="mx-auto mt-14 columns-1 gap-5 space-y-5 md:columns-2 xl:columns-3 max-w-7xl">
           {testimonials.map((item, index) => (
             <Reveal key={item.name} delay={index * 0.04}>
-              <figure className="break-inside-avoid rounded-[2rem] bg-white p-6 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+              <figure className="break-inside-avoid border-t border-[var(--line)] pt-5">
                 <div className="flex items-center gap-1.5">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="#f5b342" className="text-[#f5b342]">
@@ -361,8 +298,8 @@ export default function Home() {
                     </svg>
                   ))}
                 </div>
-                <blockquote className="mt-4 text-base leading-7 tracking-[-0.01em] text-[var(--ink-700)]">&ldquo;{item.quote}&rdquo;</blockquote>
-                <figcaption className="mt-5 flex items-center gap-2 border-t border-[var(--line)] pt-4 text-sm font-semibold text-[var(--ink-950)]">
+                <blockquote className="mt-4 text-[15px] leading-7 tracking-[-0.01em] text-[var(--ink-700)]">&ldquo;{item.quote}&rdquo;</blockquote>
+                <figcaption className="mt-4 flex items-center gap-2 pt-1 text-sm font-semibold text-[var(--ink-950)]">
                   <span className="grid size-8 place-items-center rounded-full text-[11px] font-bold text-white" style={{ backgroundColor: `var(--avatar-${(item.name.length * 7 + item.name.charCodeAt(0)) % 16})` }}>{item.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}</span>
                   {item.name}
                 </figcaption>
@@ -375,8 +312,8 @@ export default function Home() {
         <div className="mx-auto mt-24 max-w-7xl border-t border-[var(--line)] pt-20">
           <h3 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--ink-950)] text-center mb-10">Video Reviews & Project Proof</h3>
           <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
-            <div className="overflow-hidden rounded-[2.25rem] bg-white p-2.5 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
-              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.85rem]">
+            <div className="overflow-hidden rounded-[1.25rem] ring-1 ring-[var(--line)]">
+              <div className="relative aspect-[9/16] w-full overflow-hidden">
                 <iframe
                   src="https://www.youtube.com/embed/j_ag7FBQFyY"
                   title="Green Sunsure Customer Review 1"
@@ -385,10 +322,10 @@ export default function Home() {
                   allowFullScreen
                 />
               </div>
-              <p className="mt-4 text-center text-xs font-semibold text-[var(--ink-600)] pb-2">Solar system proof @Joemarine Nautical Training Institute</p>
+              <p className="py-3.5 text-center text-xs font-medium text-[var(--ink-600)]">Solar system proof @Joemarine Nautical Training Institute</p>
             </div>
-            <div className="overflow-hidden rounded-[2.25rem] bg-white p-2.5 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
-              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.85rem]">
+            <div className="overflow-hidden rounded-[1.25rem] ring-1 ring-[var(--line)]">
+              <div className="relative aspect-[9/16] w-full overflow-hidden">
                 <iframe
                   src="https://www.youtube.com/embed/fWtgbOgQC3Y"
                   title="Green Sunsure Customer Review 2"
@@ -397,9 +334,177 @@ export default function Home() {
                   allowFullScreen
                 />
               </div>
-              <p className="mt-4 text-center text-xs font-semibold text-[var(--ink-600)] pb-2">Residential backup system client review</p>
+              <p className="py-3.5 text-center text-xs font-medium text-[var(--ink-600)]">Residential backup system client review</p>
             </div>
-            <div className="overflow-hidden rounded-[2.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] flex flex-col justify-center items-center text-center dark:bg-[var(--shell)] min-h-[350px]">
+            <div className="flex min-h-[350px] flex-col items-center justify-center rounded-[1.25rem] border border-[var(--line)] p-8 text-center">
+              <span className="grid size-16 place-items-center rounded-2xl bg-[var(--mist)] text-[var(--brand-green-dark)]">
+                <YoutubeLogo size={36} weight="duotone" />
+              </span>
+              <h4 className="mt-6 text-xl font-bold text-[var(--ink-950)]">More Proof of Work</h4>
+              <p className="mt-3 text-sm text-[var(--ink-600)] leading-6 max-w-xs">We install and maintain clean energy systems with absolute transparency. Check our social media for constant updates.</p>
+              <a
+                href={site.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--surface)] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[var(--brand-blue-dark)] hover:text-white"
+              >
+                Visit Facebook Page
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Referral / Affiliate program */}
+      <section className="px-4 py-24 md:px-8 md:py-36 bg-[var(--shell)] border-y border-[var(--line)]">
+        <SectionHeading eyebrow="Referral program" title="Earn rewards by referring friends and businesses.">
+          <p>Love our solar solutions? Share the benefits and earn commissions when your referrals go solar with Green Sunsure.</p>
+        </SectionHeading>
+        <div className="mx-auto mt-14 grid max-w-7xl gap-x-10 gap-y-10 md:grid-cols-3">
+          {[
+            { icon: Handshake, title: "Refer a client", text: "Share our contact with anyone needing solar — residential or commercial. No limits on how many people you refer." },
+            { icon: CheckCircle, title: "They go solar", text: "Once your referral completes a solar installation or product purchase, you become eligible for a referral reward." },
+            { icon: TrendUp, title: "Earn commission", text: "Receive a commission for every successful referral. The more you refer, the more you earn. Simple as that." },
+          ].map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <Reveal key={step.title} delay={index * 0.06}>
+                <div className="border-t-2 border-[var(--ink-950)] pt-6 dark:border-white/80">
+                  <Icon size={26} weight="duotone" className="text-[var(--brand-green-dark)] dark:text-[var(--solar-lime)]" />
+                  <h3 className="mt-5 text-[1.35rem] font-semibold tracking-[-0.03em] text-[var(--ink-950)]">{step.title}</h3>
+                  <p className="mt-3 max-w-[38ch] text-[15px] leading-6 text-[var(--ink-600)]">{step.text}</p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+        <div className="mt-12 text-center">
+          <ButtonLink href="/projects" variant="ghost">View All Projects</ButtonLink>
+        </div>
+      </section>
+
+      {/* Team section */}
+      <section className="px-4 py-24 md:px-8 md:py-36">
+        <SectionHeading eyebrow="Our team" title="Meet the people behind your power.">
+          <p>Meet the certified engineers and technicians behind every successful Green Sunsure installation.</p>
+        </SectionHeading>
+        <div className="mx-auto mt-14 grid max-w-7xl gap-x-8 gap-y-12 md:grid-cols-3">
+          {teamMembers.map((member, index) => (
+            <Reveal key={member.name} delay={index * 0.1}>
+              <article className="group">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] bg-[var(--mist)]">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04]"
+                  />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold tracking-[-0.03em] text-[var(--ink-950)]">{member.name}</h3>
+                <p className="mt-0.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--brand-green-dark)]">{member.role}</p>
+                <p className="mt-3 max-w-[42ch] text-sm leading-6 text-[var(--ink-600)]">{member.description}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Certification & accreditation */}
+      <section className="bg-[var(--surface)] px-4 py-24 text-white md:px-8 md:py-36">
+        <SectionHeading eyebrow="Certifications" title="Trusted, accredited, and certified.">
+          <p className="text-white/70">Green Sunsure Energy meets national and international standards for solar installation and renewable energy consulting.</p>
+        </SectionHeading>
+        <div className="mx-auto mt-14 grid max-w-7xl md:grid-cols-3">
+          {[
+            { icon: Certificate, title: "NERC Accredited", text: "Licensed by the Nigerian Electricity Regulatory Commission for solar installation and energy consulting." },
+            { icon: SealCheck, title: "ISO Certified", text: "Compliant with international quality management standards for solar engineering and project delivery." },
+            { icon: CheckCircle, title: "5-Year Warranty", text: "Every installation comes with a 5-year workmanship warranty. Products carry 2-5 year manufacturer warranties." },
+          ].map((cert, index) => {
+            const Icon = cert.icon;
+            return (
+              <Reveal key={cert.title} delay={index * 0.06}>
+                <div className={`border-t border-white/15 py-8 md:px-8 md:py-2 ${index > 0 ? "md:border-l" : "md:pl-0"}`}>
+                  <Icon size={28} weight="duotone" className="text-[var(--solar-lime)]" />
+                  <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em]">{cert.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/65">{cert.text}</p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+        <div className="mx-auto mt-12 max-w-3xl text-center">
+          <p className="text-sm text-white/50">All systems installed by certified engineers adhering strictly to national and international safety regulations.</p>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="px-4 py-24 md:px-8 md:py-40">
+        <SectionHeading eyebrow="How it works" title="From first conversation to reliable power.">
+          <p>The team assesses your needs, designs the right system, installs safely, and hands over a solar setup you understand.</p>
+        </SectionHeading>
+        <div className="mt-14">
+          <ProcessStack />
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="px-4 py-24 md:px-8 md:py-36">
+        <SectionHeading eyebrow="Testimonials" title="What customers say about Green Sunsure.">
+          <p>Real feedback from real clients — pulled from training events, commercial projects, and direct reviews.</p>
+        </SectionHeading>
+        
+        {/* Testimonial grid */}
+        <div className="mx-auto mt-14 columns-1 gap-5 space-y-5 md:columns-2 xl:columns-3 max-w-7xl">
+          {testimonials.map((item, index) => (
+            <Reveal key={item.name} delay={index * 0.04}>
+              <figure className="break-inside-avoid border-t border-[var(--line)] pt-5">
+                <div className="flex items-center gap-1.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="#f5b342" className="text-[#f5b342]">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  ))}
+                </div>
+                <blockquote className="mt-4 text-[15px] leading-7 tracking-[-0.01em] text-[var(--ink-700)]">&ldquo;{item.quote}&rdquo;</blockquote>
+                <figcaption className="mt-4 flex items-center gap-2 pt-1 text-sm font-semibold text-[var(--ink-950)]">
+                  <span className="grid size-8 place-items-center rounded-full text-[11px] font-bold text-white" style={{ backgroundColor: `var(--avatar-${(item.name.length * 7 + item.name.charCodeAt(0)) % 16})` }}>{item.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}</span>
+                  {item.name}
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Video testimonials */}
+        <div className="mx-auto mt-24 max-w-7xl border-t border-[var(--line)] pt-20">
+          <h3 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--ink-950)] text-center mb-10">Video Reviews & Project Proof</h3>
+          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
+            <div className="overflow-hidden rounded-[1.25rem] ring-1 ring-[var(--line)]">
+              <div className="relative aspect-[9/16] w-full overflow-hidden">
+                <iframe
+                  src="https://www.youtube.com/embed/j_ag7FBQFyY"
+                  title="Green Sunsure Customer Review 1"
+                  className="absolute inset-0 h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <p className="py-3.5 text-center text-xs font-medium text-[var(--ink-600)]">Solar system proof @Joemarine Nautical Training Institute</p>
+            </div>
+            <div className="overflow-hidden rounded-[1.25rem] ring-1 ring-[var(--line)]">
+              <div className="relative aspect-[9/16] w-full overflow-hidden">
+                <iframe
+                  src="https://www.youtube.com/embed/fWtgbOgQC3Y"
+                  title="Green Sunsure Customer Review 2"
+                  className="absolute inset-0 h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <p className="py-3.5 text-center text-xs font-medium text-[var(--ink-600)]">Residential backup system client review</p>
+            </div>
+            <div className="flex min-h-[350px] flex-col items-center justify-center rounded-[1.25rem] border border-[var(--line)] p-8 text-center">
               <span className="grid size-16 place-items-center rounded-2xl bg-[var(--mist)] text-[var(--brand-green-dark)]">
                 <YoutubeLogo size={36} weight="duotone" />
               </span>
@@ -425,7 +530,7 @@ export default function Home() {
         </SectionHeading>
         <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-3">
           <Reveal delay={0}>
-            <div className="flex flex-col items-center text-center rounded-[2.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+            <div className="flex flex-col items-center text-center rounded-[1.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
               <span className="grid size-16 place-items-center rounded-2xl bg-[var(--mist)] text-[var(--brand-blue-dark)] dark:text-[var(--solar-lime)]">
                 <Handshake size={32} weight="duotone" />
               </span>
@@ -434,7 +539,7 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.06}>
-            <div className="flex flex-col items-center text-center rounded-[2.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+            <div className="flex flex-col items-center text-center rounded-[1.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
               <span className="grid size-16 place-items-center rounded-2xl bg-[var(--mist)] text-[var(--brand-blue-dark)] dark:text-[var(--solar-lime)]">
                 <CheckCircle size={32} weight="duotone" />
               </span>
@@ -443,7 +548,7 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={0.12}>
-            <div className="flex flex-col items-center text-center rounded-[2.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+            <div className="flex flex-col items-center text-center rounded-[1.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.05)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
               <span className="grid size-16 place-items-center rounded-2xl bg-[var(--mist)] text-[var(--brand-blue-dark)] dark:text-[var(--solar-lime)]">
                 <TrendUp size={32} weight="duotone" />
               </span>
@@ -464,14 +569,12 @@ export default function Home() {
         <SectionHeading eyebrow="FAQs" title="Your solar questions, answered.">
           <p>Get clarity on solar installation, costs, warranties, and more before you decide.</p>
         </SectionHeading>
-        <div className="mx-auto mt-14 grid max-w-7xl gap-5 md:grid-cols-2">
+        <div className="mx-auto mt-14 grid max-w-7xl gap-x-14 md:grid-cols-2">
           {faqItems.map((item, index) => (
             <Reveal key={item.question} delay={index * 0.04}>
-              <article className="h-full rounded-[2.25rem] bg-white p-1.5 ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
-                <div className="h-full rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
-                  <h3 className="text-xl font-semibold tracking-[-0.03em] text-[var(--ink-950)]">{item.question}</h3>
-                  <p className="mt-4 text-base leading-7 text-[var(--ink-600)]">{item.answer}</p>
-                </div>
+              <article className="border-t border-[var(--line)] py-6">
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--ink-950)]">{item.question}</h3>
+                <p className="mt-2.5 text-[15px] leading-7 text-[var(--ink-600)]">{item.answer}</p>
               </article>
             </Reveal>
           ))}
@@ -508,7 +611,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="mt-8 overflow-hidden rounded-[2rem] bg-white/95 p-3 shadow-2xl">
+                <div className="mt-8 overflow-hidden rounded-[1.25rem] bg-white/95 p-3 shadow-2xl">
                   <Image
                     src="/assets/cert-BNadzdnc.png"
                     alt="Certificate of Incorporation — Green Sunsure Energy Solution And Technology Ltd"

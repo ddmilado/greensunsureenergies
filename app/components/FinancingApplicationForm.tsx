@@ -43,8 +43,8 @@ export function FinancingApplicationForm() {
 
   if (state?.ok) {
     return (
-      <div className="rounded-[2.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
-        <div className="rounded-[1.85rem] bg-white p-6 dark:bg-[var(--shell)] md:p-8" role="status">
+      <div className="rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+        <div className="rounded-[1rem] bg-white p-6 dark:bg-[var(--shell)] md:p-8" role="status">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--brand-green)]">
             Application received
           </p>
@@ -76,9 +76,9 @@ export function FinancingApplicationForm() {
     <form
       id="apply"
       action={formAction}
-      className="rounded-[2.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]"
+      className="rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]"
     >
-      <div className="rounded-[1.85rem] bg-white p-6 dark:bg-[var(--shell)] md:p-8">
+      <div className="rounded-[1rem] bg-white p-6 dark:bg-[var(--shell)] md:p-8">
         <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[var(--ink-950)]">
           Apply for solar financing
         </h2>

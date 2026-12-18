@@ -112,7 +112,7 @@ const trainingFaqs = [
 
 export default function TrainingPage() {
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd
         data={[
           breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Training", path: "/training" }]),
@@ -136,8 +136,8 @@ export default function TrainingPage() {
             const Icon = course.icon;
             return (
               <Reveal key={course.title} delay={index * 0.08}>
-                <article className="flex h-full flex-col rounded-[2.5rem] bg-white p-2 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
-                  <div className="flex flex-1 flex-col rounded-[2rem] bg-[var(--mist)] p-7 dark:bg-[var(--surface)]">
+                <article className="flex h-full flex-col rounded-[1.25rem] bg-white p-2 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+                  <div className="flex flex-1 flex-col rounded-[1.25rem] bg-[var(--mist)] p-7 dark:bg-[var(--surface)]">
                     <span className="grid size-14 place-items-center rounded-2xl bg-white text-[var(--ink-950)] shadow-sm dark:bg-white/10" style={{ color: course.color }}>
                       <Icon size={28} weight="duotone" />
                     </span>
@@ -270,8 +270,8 @@ export default function TrainingPage() {
             { src: "/assets/trainingvid3-CGIpX5YO.mp4", title: "Sales techniques & market strategies", poster: "/assets/trainingimg5-D3b-km2a.jpg" },
           ].map((video, index) => (
             <Reveal key={video.src} delay={index * 0.08}>
-              <article className="overflow-hidden rounded-[2.25rem] bg-white/8 p-2.5 ring-1 ring-white/12">
-                <div className="relative aspect-video w-full overflow-hidden rounded-[1.85rem] bg-[var(--surface)]">
+              <article className="overflow-hidden rounded-[1.25rem] bg-white/8 p-2.5 ring-1 ring-white/12">
+                <div className="relative aspect-video w-full overflow-hidden rounded-[1rem] bg-[var(--surface)]">
                   <video
                     src={video.src}
                     controls
@@ -298,7 +298,7 @@ export default function TrainingPage() {
         </SectionHeading>
         <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-3">
           <Reveal delay={0}>
-            <article className="flex flex-col items-center text-center rounded-[2.5rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+            <article className="flex flex-col items-center text-center rounded-[1.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
               <span className="grid size-14 place-items-center rounded-2xl bg-[var(--brand-green)]/10 text-[var(--brand-green)]">
                 <WhatsappLogo size={28} weight="duotone" />
               </span>
@@ -315,7 +315,7 @@ export default function TrainingPage() {
             </article>
           </Reveal>
           <Reveal delay={0.06}>
-            <article className="flex flex-col items-center text-center rounded-[2.5rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+            <article className="flex flex-col items-center text-center rounded-[1.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
               <span className="grid size-14 place-items-center rounded-2xl bg-[var(--brand-blue)]/10 text-[var(--brand-blue)]">
                 <Phone size={28} weight="duotone" />
               </span>
@@ -330,7 +330,7 @@ export default function TrainingPage() {
             </article>
           </Reveal>
           <Reveal delay={0.12}>
-            <article className="flex flex-col items-center text-center rounded-[2.5rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+            <article className="flex flex-col items-center text-center rounded-[1.25rem] bg-white p-8 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
               <span className="grid size-14 place-items-center rounded-2xl bg-[var(--solar-lime)]/10 text-[var(--brand-green-dark)]">
                 <CheckCircle size={28} weight="duotone" />
               </span>
@@ -353,8 +353,8 @@ export default function TrainingPage() {
         <div className="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-2">
           {trainingFaqs.map((item, index) => (
             <Reveal key={item.question} delay={index * 0.06}>
-              <article className="h-full rounded-[2.25rem] bg-white p-1.5 ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
-                <div className="h-full rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
+              <article className="h-full rounded-[1.25rem] bg-white p-1.5 ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+                <div className="h-full rounded-[1rem] bg-white p-7 dark:bg-[var(--shell)]">
                   <h3 className="text-xl font-semibold tracking-[-0.03em] text-[var(--ink-950)]">{item.question}</h3>
                   <p className="mt-4 text-base leading-7 text-[var(--ink-600)]">{item.answer}</p>
                 </div>

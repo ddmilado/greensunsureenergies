@@ -13,8 +13,8 @@ export function ProjectShowcase({ full = false }: { full?: boolean }) {
           className={`${index === 0 ? "lg:col-span-7" : "lg:col-span-5"}`}
           delay={index * 0.06}
         >
-          <article data-float-card className="group h-full rounded-[2.5rem] bg-white/8 p-1.5 ring-1 ring-white/12">
-            <div className="relative flex h-full min-h-[430px] overflow-hidden rounded-[2.05rem] bg-[var(--surface)]">
+          <article data-float-card className="group h-full rounded-[1.25rem] bg-white/8 p-1.5 ring-1 ring-white/12">
+            <div className="relative flex h-full min-h-[430px] overflow-hidden rounded-[1.25rem] bg-[var(--surface)]">
               <Image
                 src={project.image}
                 alt={`${project.title} by Green Sunsure Energy`}

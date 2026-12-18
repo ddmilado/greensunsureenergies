@@ -20,7 +20,7 @@ export default async function OrdersPage() {
   const orders = (await listUserOrders()) as any[];
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <section className="px-4 pt-24 md:px-8 md:pt-40">
         <div className="mx-auto max-w-4xl pb-16">
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-[var(--ink-950)] md:text-5xl">
@@ -28,7 +28,7 @@ export default async function OrdersPage() {
           </h1>
 
           {orders.length === 0 ? (
-            <div className="mt-10 rounded-[2rem] bg-[var(--shell)] p-12 text-center ring-1 ring-[var(--line)]">
+            <div className="mt-10 rounded-[1.25rem] bg-[var(--shell)] p-12 text-center ring-1 ring-[var(--line)]">
               <Package size={48} weight="duotone" className="mx-auto text-[var(--ink-300)]" />
               <h2 className="mt-4 text-lg font-semibold text-[var(--ink-950)]">No orders yet</h2>
               <p className="mt-2 text-sm text-[var(--ink-600)]">
@@ -47,7 +47,7 @@ export default async function OrdersPage() {
                 <li key={o.id}>
                   <Link
                     href={`/account/orders/${o.id}`}
-                    className="group flex items-center gap-4 rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)] transition hover:ring-[var(--brand-blue)]/30"
+                    className="group flex items-center gap-4 rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)] transition hover:ring-[var(--brand-blue)]/30"
                   >
                     <div className="flex flex-1 items-center gap-4 rounded-[1.6rem] bg-white p-5">
                       <div className="grid size-12 shrink-0 place-items-center rounded-full bg-[var(--surface)] text-white">

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd data={[breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]), ...serviceListJsonLd()]} />
       <PageHero
         title="Solar solutions tailored to your power needs."
@@ -68,8 +68,8 @@ export default function ServicesPage() {
         <div className="mx-auto mt-14 grid max-w-7xl gap-5 lg:grid-cols-2">
           {whyChooseUs.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.05}>
-              <article className="h-full rounded-[2.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
-                <div className="h-full rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
+              <article className="h-full rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+                <div className="h-full rounded-[1rem] bg-white p-7 dark:bg-[var(--shell)]">
                   <h2 className="text-2xl font-semibold tracking-[-0.04em]">{item.title}</h2>
                   <p className="mt-4 text-base leading-7 text-[var(--ink-600)]">{item.text}</p>
                 </div>
@@ -95,7 +95,7 @@ export default function ServicesPage() {
             <a
               key={card.title}
               href={card.href}
-              className="group block rounded-[2rem] border border-white/10 bg-white/[0.04] p-7 transition hover:border-[var(--solar-lime)]/40 hover:bg-white/[0.07]"
+              className="group block rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-7 transition hover:border-[var(--solar-lime)]/40 hover:bg-white/[0.07]"
             >
               <h3 className="text-xl font-semibold tracking-[-0.04em] text-white">{card.title}</h3>
               <p className="mt-3 text-sm leading-6 text-white/70">{card.desc}</p>

@@ -28,7 +28,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   if (!order) notFound();
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <section className="px-4 pt-28 md:px-8 md:pt-36">
         <div className="mx-auto max-w-4xl pb-16">
           <Link href="/account/orders" className="inline-flex items-center gap-1.5 text-sm text-[var(--ink-600)] transition hover:text-[var(--ink-950)]">
@@ -48,7 +48,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
           <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_320px]">
             {/* Items */}
-            <div className="overflow-hidden rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+            <div className="overflow-hidden rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
               <div className="rounded-[1.6rem] bg-white">
                 <div className="flex items-center gap-2 border-b border-[var(--line)] p-5">
                   <Package size={20} weight="duotone" className="text-[var(--brand-blue)]" />

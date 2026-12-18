@@ -97,7 +97,7 @@ const financingFaqs = [
 
 export default function FinancingPage() {
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd data={breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Financing", path: "/financing" }])} />
       <PageHero
         title="Solar now. Pay in installments."
@@ -119,8 +119,8 @@ export default function FinancingPage() {
             const Icon = step.icon;
             return (
               <Reveal key={step.title} delay={index * 0.05}>
-                <article className="h-full rounded-[2.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)] transition duration-500 hover:-translate-y-1">
-                  <div className="h-full rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
+                <article className="h-full rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)] transition duration-500 hover:-translate-y-1">
+                  <div className="h-full rounded-[1rem] bg-white p-7 dark:bg-[var(--shell)]">
                     <Icon size={30} weight="duotone" className="text-[var(--brand-blue)]" />
                     <h2 className="mt-6 text-xl font-semibold tracking-[-0.04em] text-[var(--ink-950)]">
                       {step.title}
@@ -138,8 +138,8 @@ export default function FinancingPage() {
       <section className="bg-[var(--surface)] px-4 py-24 text-white md:px-8 md:py-36">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-[2.25rem] bg-white/8 p-1.5 ring-1 ring-white/12">
-              <div className="h-full rounded-[1.85rem] p-7 md:p-9">
+            <div className="h-full rounded-[1.25rem] bg-white/8 p-1.5 ring-1 ring-white/12">
+              <div className="h-full rounded-[1rem] p-7 md:p-9">
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--solar-lime)]">
                   Who can apply
                 </p>
@@ -163,8 +163,8 @@ export default function FinancingPage() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="h-full rounded-[2.25rem] bg-white/8 p-1.5 ring-1 ring-white/12">
-              <div className="h-full rounded-[1.85rem] p-7 md:p-9">
+            <div className="h-full rounded-[1.25rem] bg-white/8 p-1.5 ring-1 ring-white/12">
+              <div className="h-full rounded-[1rem] p-7 md:p-9">
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--solar-lime)]">
                   What you&rsquo;ll need
                 </p>
@@ -250,8 +250,8 @@ export default function FinancingPage() {
         <div className="mx-auto mt-14 grid max-w-7xl gap-5 lg:grid-cols-3">
           {financingFaqs.map((item, index) => (
             <Reveal key={item.question} delay={index * 0.04}>
-              <article className="h-full rounded-[2.25rem] bg-white p-1.5 ring-1 ring-[var(--line)]">
-                <div className="h-full rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
+              <article className="h-full rounded-[1.25rem] bg-white p-1.5 ring-1 ring-[var(--line)]">
+                <div className="h-full rounded-[1rem] bg-white p-7 dark:bg-[var(--shell)]">
                   <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[var(--ink-950)]">{item.question}</h2>
                   <p className="mt-5 text-base leading-7 text-[var(--ink-600)]">{item.answer}</p>
                 </div>

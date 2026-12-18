@@ -27,7 +27,7 @@ export const revalidate = 60;
 
 export default function ProjectsPage() {
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd
         data={[
           breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }]),
@@ -51,7 +51,7 @@ export default function ProjectsPage() {
         <div className="mx-auto mt-14 grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
             <Reveal key={project.title} delay={index * 0.04}>
-              <article className={`group relative overflow-hidden rounded-[2.5rem] bg-white/8 ring-1 ring-white/12 ${index === 0 ? "md:col-span-2 lg:col-span-2" : ""}`}>
+              <article className={`group relative overflow-hidden rounded-[1.25rem] bg-white/8 ring-1 ring-white/12 ${index === 0 ? "md:col-span-2 lg:col-span-2" : ""}`}>
                 <div className={`relative w-full overflow-hidden bg-[var(--surface)] ${index === 0 ? "aspect-[16/7]" : "aspect-[16/9]"}`}>
                   <Image
                     src={project.image}
@@ -82,8 +82,8 @@ export default function ProjectsPage() {
       {/* Financing banner */}
       <section className="px-4 pt-24 md:px-8 md:pt-36" aria-label="Solar financing">
         <Reveal>
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[var(--surface)] p-1.5 text-white ring-1 ring-white/12">
-            <div className="grid gap-10 rounded-[2rem] px-6 py-12 sm:px-10 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.25rem] bg-[var(--surface)] p-1.5 text-white ring-1 ring-white/12">
+            <div className="grid gap-10 rounded-[1.25rem] px-6 py-12 sm:px-10 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--solar-lime)]">
                   Solar financing — now available
@@ -177,8 +177,8 @@ export default function ProjectsPage() {
         <div className="mx-auto mt-14 grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projectVideos.map((video, index) => (
             <Reveal key={video.src} delay={index * 0.06}>
-              <article className="overflow-hidden rounded-[2.25rem] bg-white/8 p-2.5 ring-1 ring-white/12">
-                <div className="relative aspect-video w-full overflow-hidden rounded-[1.85rem] bg-[var(--surface)]">
+              <article className="overflow-hidden rounded-[1.25rem] bg-white/8 p-2.5 ring-1 ring-white/12">
+                <div className="relative aspect-video w-full overflow-hidden rounded-[1rem] bg-[var(--surface)]">
                   <video
                     src={video.src}
                     controls
@@ -206,8 +206,8 @@ export default function ProjectsPage() {
         <div className="mx-auto mt-14 grid max-w-5xl gap-8 md:grid-cols-2">
           {youtubeVideos.map((video, index) => (
             <Reveal key={video.id} delay={index * 0.1}>
-              <div className="overflow-hidden rounded-[2.5rem] bg-white p-2.5 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
-                <div className="relative aspect-video w-full overflow-hidden rounded-[2rem]">
+              <div className="overflow-hidden rounded-[1.25rem] bg-white p-2.5 shadow-[0_24px_80px_rgba(3,30,48,0.07)] ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+                <div className="relative aspect-video w-full overflow-hidden rounded-[1.25rem]">
                   <iframe
                     src={`https://www.youtube.com/embed/${video.id}`}
                     title={video.title}
@@ -234,8 +234,8 @@ export default function ProjectsPage() {
         </SectionHeading>
         <div className="mx-auto mt-14 grid max-w-7xl gap-5 lg:grid-cols-3">
           {faqPageItems.map((item) => (
-            <article key={item.question} className="h-full rounded-[2.25rem] bg-white p-1.5 ring-1 ring-[var(--line)]">
-              <div className="h-full rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
+            <article key={item.question} className="h-full rounded-[1.25rem] bg-white p-1.5 ring-1 ring-[var(--line)]">
+              <div className="h-full rounded-[1rem] bg-white p-7 dark:bg-[var(--shell)]">
                 <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[var(--ink-950)]">{item.question}</h2>
                 <p className="mt-5 text-base leading-7 text-[var(--ink-600)]">{item.answer}</p>
               </div>

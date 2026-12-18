@@ -3,23 +3,15 @@ import { Reveal } from "./Reveal";
 
 export function ProcessStack() {
   return (
-    <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-4">
+    <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
       {processSteps.map((step, index) => (
-        <Reveal key={step.title} delay={index * 0.08} className="lg:sticky lg:top-32" as="article">
-          <div
-            data-float-card
-            className="min-h-[340px] overflow-hidden rounded-[2.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]"
-            style={{ transform: `rotate(${(index - 1.5) * 0.8}deg)` }}
-          >
-            <div className="flex h-full flex-col justify-between rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
-              <span className="text-5xl font-semibold tracking-[-0.07em] text-[var(--brand-blue)] tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className="line-clamp-2 text-2xl font-semibold tracking-[-0.04em] text-[var(--ink-950)]">{step.title}</h3>
-                <p className="mt-4 line-clamp-3 text-base leading-7 text-[var(--ink-600)]">{step.text}</p>
-              </div>
-            </div>
+        <Reveal key={step.title} delay={index * 0.06} as="article">
+          <div data-float-card className="border-t-2 border-[var(--ink-950)] pt-6 dark:border-white/80">
+            <span className="tnum font-mono text-[13px] font-semibold tracking-[0.08em] text-[var(--brand-green-dark)] dark:text-[var(--solar-lime)]">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 className="mt-4 text-xl font-semibold tracking-[-0.03em] text-[var(--ink-950)]">{step.title}</h3>
+            <p className="mt-3 text-[15px] leading-6 text-[var(--ink-600)]">{step.text}</p>
           </div>
         </Reveal>
       ))}

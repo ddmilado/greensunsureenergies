@@ -13,24 +13,25 @@ export function PageHero({
   image?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-[var(--surface)] px-4 pb-20 pt-28 text-white md:px-8 md:pb-28 md:pt-44">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(47,224,255,0.22),transparent_34%),radial-gradient(circle_at_82%_16%,rgba(146,210,67,0.18),transparent_30%)]" />
-      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+    <section className="relative overflow-hidden bg-[var(--surface)] px-4 pb-16 pt-32 text-white md:px-8 md:pb-24 md:pt-44">
+      <div className="mx-auto grid max-w-7xl items-end gap-10 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="relative z-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--solar-lime)] md:text-sm">{kicker}</p>
-          <h1 className="max-w-5xl text-balance text-[2.5rem] font-semibold leading-[0.92] tracking-[-0.07em] md:text-7xl">
+          <p className="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--solar-lime)] md:text-xs">
+            <span className="h-px w-6 bg-[var(--solar-lime)]" aria-hidden="true" />
+            {kicker}
+          </p>
+          <h1 className="max-w-[16ch] text-balance text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[1.0] tracking-[-0.045em]">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-white/72 md:text-lg md:mt-7">{text}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <p className="mt-6 max-w-[52ch] text-base leading-7 text-white/72 md:text-lg md:leading-8">{text}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/contact-us#quote">Request quote</ButtonLink>
             <ButtonLink href="/services" variant="secondary">Explore services</ButtonLink>
           </div>
         </div>
-        <div className="relative z-10 rounded-[2.5rem] bg-white/8 p-1.5 ring-1 ring-white/14">
-          <div className="relative min-h-[200px] overflow-hidden rounded-[2rem] md:min-h-[360px]">
+        <div className="relative z-10">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] ring-1 ring-white/14 lg:aspect-[16/10]">
             <Image src={image} alt="Solar energy installation by Green Sunsure Energy" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(3,13,24,0.45))]" />
           </div>
         </div>
       </div>

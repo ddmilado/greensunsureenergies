@@ -55,7 +55,7 @@ export default async function CheckoutReturnPage({
     );
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <section className="px-4 pt-32 md:px-8 md:pt-40">
         <div className="mx-auto max-w-xl py-16 text-center md:py-24">
           {status === "paid" ? (

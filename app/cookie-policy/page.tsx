@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd data={breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Cookie policy", path: "/cookie-policy" }])} />
       <section className="px-4 pb-20 pt-28 md:px-8 md:pb-28 md:pt-48">
         <div className="mx-auto max-w-3xl">

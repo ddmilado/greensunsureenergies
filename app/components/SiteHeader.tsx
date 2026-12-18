@@ -35,14 +35,14 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 md:pt-6">
+    <header className="fixed inset-x-0 top-0 z-40">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-[var(--ink-950)]"
       >
         Skip to content
       </a>
-      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-white/14 bg-[rgba(4,19,34,0.68)] px-3 py-2 shadow-[0_24px_80px_rgba(0,23,38,0.32)] backdrop-blur-2xl">
+      <nav className="flex items-center justify-between border-b border-white/10 bg-[rgba(3,21,13,0.88)] px-4 py-2.5 backdrop-blur-xl md:px-8">
         <Link href="/" onClick={handleLogoClick} className="flex items-center gap-3 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">
           <Logo />
         </Link>
@@ -54,7 +54,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300 ${
+                className={`rounded-md px-3 py-2 text-[13.5px] font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300 ${
                   active ? "bg-white text-[var(--ink-950)]" : "text-white/72 hover:bg-white/10 hover:text-white"
                 }`}
               >
@@ -104,7 +104,7 @@ export function SiteHeader() {
       </nav>
 
       <div
-        className={`mx-auto mt-3 max-w-7xl overflow-hidden rounded-[2rem] border border-white/14 bg-[rgba(4,19,34,0.88)] backdrop-blur-2xl transition-[max-height,opacity,transform] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] lg:hidden ${
+        className={`mx-4 mt-2 overflow-hidden rounded-[1.25rem] border border-white/14 bg-[rgba(3,21,13,0.94)] backdrop-blur-2xl transition-[max-height,opacity,transform] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] lg:hidden ${
           open ? "max-h-[520px] translate-y-0 opacity-100" : "max-h-0 -translate-y-4 opacity-0"
         }`}
       >
@@ -114,7 +114,7 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="rounded-2xl px-4 py-3 text-lg font-semibold text-white/86 transition duration-300 hover:bg-white/10"
+              className="rounded-lg px-4 py-3 text-base font-semibold text-white/86 transition-colors duration-200 hover:bg-white/10"
               style={{ transitionDelay: `${index * 35}ms` }}
             >
               {item.label}

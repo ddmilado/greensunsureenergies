@@ -14,7 +14,7 @@ export default function StoreLoading() {
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="overflow-hidden rounded-[2rem] bg-[var(--shell)] p-1.5">
+              <div key={i} className="overflow-hidden rounded-[1.25rem] bg-[var(--shell)] p-1.5">
                 <div className="aspect-square animate-pulse rounded-[1.6rem] bg-[var(--mist)]" />
                 <div className="p-4">
                   <div className="h-5 w-3/4 animate-pulse rounded-lg bg-[var(--mist)]" />

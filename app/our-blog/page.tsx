@@ -39,7 +39,7 @@ export default async function BlogPage() {
   const posts = await listPosts();
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd data={breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/our-blog" }])} />
       <PageHero
         title="Solar advice without the jargon."
@@ -61,8 +61,8 @@ export default async function BlogPage() {
         ) : (
           <div className="mx-auto mt-14 grid max-w-7xl gap-5 lg:grid-cols-2">
             {posts.map((post) => (
-              <article key={post.id} className="group h-full rounded-[2.5rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
-                <Link href={`/our-blog/${post.slug}`} className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-white">
+              <article key={post.id} className="group h-full rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+                <Link href={`/our-blog/${post.slug}`} className="flex h-full flex-col overflow-hidden rounded-[1.25rem] bg-white">
                   <div className="relative min-h-[260px] overflow-hidden">
                     {post.cover_image ? (
                       <Image

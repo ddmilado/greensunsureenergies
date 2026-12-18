@@ -45,7 +45,7 @@ export function CheckoutForm({
   return (
     <form action={action} className="grid gap-6">
       {/* Contact */}
-      <fieldset className="rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+      <fieldset className="rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
         <div className="rounded-[1.6rem] bg-white p-6 dark:bg-[var(--shell)]">
           <legend className="sr-only">Contact details</legend>
           <SectionTitle n="1" title="Contact details" sub="How we reach you about this order" />
@@ -70,7 +70,7 @@ export function CheckoutForm({
       </fieldset>
 
       {/* Shipping */}
-      <fieldset className="rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+      <fieldset className="rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
         <div className="rounded-[1.6rem] bg-white p-6 dark:bg-[var(--shell)]">
           <legend className="sr-only">Shipping address</legend>
           <SectionTitle n="2" title="Delivery address" sub="Where should we deliver or install?" />
@@ -103,7 +103,7 @@ export function CheckoutForm({
       </fieldset>
 
       {/* Payment */}
-      <fieldset className="rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+      <fieldset className="rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
         <div className="rounded-[1.6rem] bg-white p-6 dark:bg-[var(--shell)]">
           <legend className="sr-only">Payment</legend>
           <SectionTitle n="3" title="Payment" sub="Handled securely by Paystack — no card details on our servers" />
@@ -125,7 +125,7 @@ export function CheckoutForm({
         <p className="rounded-xl bg-red-50 p-4 text-sm text-red-700 ring-1 ring-red-200">{state.message}</p>
       )}
 
-      <div className="rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+      <div className="rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
         <div className="rounded-[1.6rem] bg-white px-6 py-4 dark:bg-[var(--shell)]">
           <BrandSubmit
             label={submitLabel ?? "Pay with Paystack"}

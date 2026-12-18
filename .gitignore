@@ -43,3 +43,6 @@ next-env.d.ts
 # local agent tooling
 /.agents/
 supabase/.temp/
+
+# scrollcraft build workspace (briefs/generated assets)
+scrollcraft/

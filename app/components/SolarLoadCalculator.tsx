@@ -671,7 +671,7 @@ export function SolarLoadCalculator() {
 
       {/* Selected Items Detail Management Table */}
       {selectedItems.length > 0 && (
-        <div className="rounded-[2rem] border border-[var(--line)] bg-[var(--shell)] p-6 md:p-8">
+        <div className="rounded-[1.25rem] border border-[var(--line)] bg-[var(--shell)] p-6 md:p-8">
           <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
             <h3 className="text-lg font-bold text-[var(--ink-950)]">
               Configured Appliance Breakdown ({selectedItems.length})

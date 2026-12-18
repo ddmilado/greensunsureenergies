@@ -4,7 +4,7 @@ export default function ProductLoading() {
       <div className="mx-auto max-w-7xl">
         <div className="h-4 w-48 animate-pulse rounded-full bg-[var(--line)]" />
         <div className="mt-12 grid gap-12 lg:grid-cols-2">
-          <div className="aspect-square animate-pulse rounded-[2.5rem] bg-[var(--mist)]" />
+          <div className="aspect-square animate-pulse rounded-[1.25rem] bg-[var(--mist)]" />
           <div>
             <div className="h-8 w-3/4 animate-pulse rounded-2xl bg-[var(--mist)]" />
             <div className="mt-2 h-4 w-1/3 animate-pulse rounded-xl bg-[var(--mist)]" />

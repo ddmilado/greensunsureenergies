@@ -67,7 +67,7 @@ export default async function CheckoutPage() {
   const toFree = FREE_SHIPPING - subtotal;
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <section className="px-4 pt-24 md:px-8 md:pt-36">
         <div className="mx-auto max-w-6xl pb-16">
           <Link href="/cart" className="inline-flex items-center gap-2 text-sm text-[var(--ink-600)] transition hover:text-[var(--ink-950)]">
@@ -94,7 +94,7 @@ export default async function CheckoutPage() {
 
             {/* Summary */}
             <aside className="grid lg:h-fit lg:sticky lg:top-28">
-              <div className="overflow-hidden rounded-[2rem] bg-[var(--surface)] text-white">
+              <div className="overflow-hidden rounded-[1.25rem] bg-[var(--surface)] text-white">
                 <div
                   aria-hidden
                   className="pointer-events-none h-32 opacity-25"

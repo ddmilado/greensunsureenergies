@@ -30,7 +30,7 @@ export default async function ThankYouPage({ searchParams }: { searchParams: Pro
   const message = messages[kind] ?? messages.contact;
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <section className="px-4 pb-20 pt-40 md:px-8 md:pb-28 md:pt-48">
         <div className="mx-auto max-w-2xl text-center">
           <CheckCircle size={64} weight="duotone" className="mx-auto text-[var(--solar-lime)]" />

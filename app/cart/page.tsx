@@ -19,7 +19,7 @@ export default async function CartPage() {
 
   if (items.length === 0) {
     return (
-      <main id="main" className="overflow-x-hidden">
+      <main id="main" className="overflow-x-clip">
         <section className="px-4 pt-24 md:px-8 md:pt-40">
           <div className="mx-auto max-w-xl py-24 text-center md:py-32">
             <div className="mx-auto grid size-16 place-items-center rounded-full bg-[var(--shell)] ring-1 ring-[var(--line)]">
@@ -47,7 +47,7 @@ export default async function CartPage() {
   }
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <section className="px-4 pt-24 md:px-8 md:pt-40">
         <div className="mx-auto max-w-6xl">
           <Link href="/store" className="inline-flex items-center gap-2 text-sm text-[var(--ink-600)] transition hover:text-[var(--ink-950)]">
@@ -62,7 +62,7 @@ export default async function CartPage() {
 
           <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_360px]">
             {/* Line items */}
-            <ul className="overflow-hidden rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+            <ul className="overflow-hidden rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
               <div className="divide-y divide-[var(--line)] rounded-[1.6rem] bg-white">
                 {items.map((it) => (
                   <li key={it.product_id} className="flex flex-wrap items-center gap-3 p-4 sm:flex-nowrap sm:gap-4">
@@ -135,7 +135,7 @@ export default async function CartPage() {
             </ul>
 
             {/* Summary */}
-            <aside className="h-fit rounded-[2rem] bg-[var(--surface)] p-6 text-white lg:sticky lg:top-28">
+            <aside className="h-fit rounded-[1.25rem] bg-[var(--surface)] p-6 text-white lg:sticky lg:top-28">
               <h2 className="text-lg font-semibold tracking-[-0.03em]">Summary</h2>
               <dl className="mt-5 space-y-3 text-sm">
                 <div className="flex justify-between">

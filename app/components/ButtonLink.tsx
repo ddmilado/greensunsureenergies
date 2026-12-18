@@ -18,7 +18,7 @@ export function ButtonLink({
   showIcon = true,
 }: ButtonLinkProps) {
   const base =
-    "group relative inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded-full pl-6 pr-2.5 py-2 text-sm font-semibold tracking-[-0.01em] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 select-none";
+    "group relative inline-flex min-h-[2.875rem] items-center justify-center gap-2.5 rounded-full pl-5 pr-2 py-1.5 text-[13.5px] font-semibold tracking-[-0.01em] transition-[transform,background-color,color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-px active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 select-none";
 
   const variants = {
     primary:
@@ -43,9 +43,9 @@ export function ButtonLink({
       <span className="whitespace-nowrap font-medium">{children}</span>
       {showIcon && (
         <span
-          className={`grid size-9 shrink-0 place-items-center rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${iconVariants[variant]}`}
+          className={`grid size-7 shrink-0 place-items-center rounded-full transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px ${iconVariants[variant]}`}
         >
-          <ArrowUpRight size={17} weight="bold" />
+          <ArrowUpRight size={14} weight="bold" />
         </span>
       )}
     </Link>

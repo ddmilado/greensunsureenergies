@@ -49,7 +49,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
     : null;
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       {/* Hero section */}
       <section className="bg-[var(--surface)] px-4 pb-16 pt-28 text-white md:px-8 md:pt-48">
         <div className="mx-auto max-w-7xl">
@@ -142,7 +142,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
             </div>
 
             {products.length === 0 ? (
-              <div className="rounded-[2rem] bg-[var(--shell)] p-12 text-center ring-1 ring-[var(--line)]">
+              <div className="rounded-[1.25rem] bg-[var(--shell)] p-12 text-center ring-1 ring-[var(--line)]">
                 <Package size={48} weight="duotone" className="mx-auto text-[var(--ink-300)]" />
                 <h3 className="mt-4 text-lg font-semibold text-[var(--ink-950)]">No products found</h3>
                 <p className="mt-2 text-sm text-[var(--ink-600)]">
@@ -157,7 +157,7 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
                   return (
                     <li
                       key={p.id}
-                      className="group overflow-hidden rounded-[2rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)] transition hover:ring-[var(--brand-blue)]/30"
+                      className="group overflow-hidden rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)] transition hover:ring-[var(--brand-blue)]/30"
                     >
                       <Link href={`/store/${p.slug}`} className="block overflow-hidden rounded-[1.6rem]">
                         <div className="relative aspect-square overflow-hidden bg-[var(--mist)]">

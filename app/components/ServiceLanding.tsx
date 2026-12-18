@@ -36,7 +36,7 @@ export function ServiceLanding({
   processTitle,
 }: ServiceLandingProps) {
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <JsonLd
         data={[
           breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: title, path }]),
@@ -49,8 +49,8 @@ export function ServiceLanding({
       <section className="px-4 py-24 md:px-8 md:py-32">
         <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-3">
           {pillars.map((pillar) => (
-            <article key={pillar.title} className="h-full rounded-[2.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
-              <div className="h-full rounded-[1.85rem] bg-white p-7 dark:bg-[var(--shell)]">
+            <article key={pillar.title} className="h-full rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
+              <div className="h-full rounded-[1rem] bg-white p-7 dark:bg-[var(--shell)]">
                 <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[var(--ink-950)]">{pillar.title}</h2>
                 <p className="mt-4 text-base leading-7 text-[var(--ink-600)]">{pillar.text}</p>
               </div>
@@ -84,7 +84,7 @@ export function ServiceLanding({
         </SectionHeading>
         <div className="mx-auto mt-14 grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3">
           {includes.map((item) => (
-            <article key={item.title} className="h-full rounded-[2rem] bg-white p-6 ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
+            <article key={item.title} className="h-full rounded-[1.25rem] bg-white p-6 ring-1 ring-[var(--line)] dark:bg-[var(--shell)]">
               <h3 className="text-lg font-semibold tracking-[-0.04em] text-[var(--ink-950)]">{item.title}</h3>
               <p className="mt-3 text-sm leading-6 text-[var(--ink-600)]">{item.text}</p>
             </article>
@@ -123,7 +123,7 @@ export function ServiceLanding({
       </section>
 
       <section className="bg-[var(--surface)] px-4 py-24 text-white md:px-8 md:py-32">
-        <div className="mx-auto grid max-w-5xl items-center gap-8 rounded-[2.5rem] border border-white/12 bg-white/8 p-8 md:grid-cols-[1.4fr_1fr] md:p-12">
+        <div className="mx-auto grid max-w-5xl items-center gap-8 rounded-[1.25rem] border border-white/12 bg-white/8 p-8 md:grid-cols-[1.4fr_1fr] md:p-12">
           <div>
             <h2 className="text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-5xl">
               Ready to talk through your {slug} project?

@@ -23,7 +23,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     .join("");
 
   return (
-    <main id="main" className="overflow-x-hidden">
+    <main id="main" className="overflow-x-clip">
       <section className="px-4 pt-24 md:px-8 md:pt-36">
         <div className="mx-auto max-w-5xl pb-16">
           {sp.welcome === "1" && (
@@ -34,7 +34,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           )}
 
           {/* Header band */}
-          <div className="relative overflow-hidden rounded-[2rem] bg-[var(--surface)] p-6 text-white md:p-8">
+          <div className="relative overflow-hidden rounded-[1.25rem] bg-[var(--surface)] p-6 text-white md:p-8">
             <div
               aria-hidden
               className="energy-grid pointer-events-none absolute inset-0 opacity-60"
