@@ -127,6 +127,8 @@ a {
 }
 
 .form-field {
+  /* 16px font stops iOS Safari from zooming in on focus (most applicants are on mobile). */
+  font-size: 1rem;
   min-height: 3rem;
   width: 100%;
   border-radius: 0.75rem;

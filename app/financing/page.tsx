@@ -76,7 +76,7 @@ const financingFaqs = [
   {
     question: "What do I need to apply?",
     answer:
-      "Your full legal name (as on your BVN), a valid 11-digit BVN, date of birth, phone number and email, your home address, details of the solar project, your employment/income details, and — optionally at this stage — the bank account your repayments will come from.",
+      "Your full legal name (as on your BVN), 11-digit BVN and NIN, date of birth, phone number and email, your home address, a clear photograph of yourself, details of the solar project, your repayment bank details, and two guarantors (with a clear photograph of each). Businesses also upload their CAC certificate, status report, TIN certificate, expense & sales report, 6 months' bank statement, utility bill and a valid ID; salary earners upload their employment/offer letter, 6 months' bank statement, utility bill and a valid ID. Everyone attaches the product invoice.",
   },
   {
     question: "Does applying guarantee approval?",
@@ -174,7 +174,7 @@ export default function FinancingPage() {
                 <ul className="mt-8 grid gap-4">
                   <li className="flex gap-3 text-base leading-7 text-white/78">
                     <IdentificationCard size={22} weight="duotone" className="mt-1 shrink-0 text-[var(--solar-lime)]" />
-                    <span>Full legal name, date of birth, and your 11-digit BVN</span>
+                    <span>Full legal name, date of birth, and your 11-digit BVN and NIN</span>
                   </li>
                   <li className="flex gap-3 text-base leading-7 text-white/78">
                     <CheckCircle size={22} weight="duotone" className="mt-1 shrink-0 text-[var(--solar-lime)]" />
@@ -186,11 +186,18 @@ export default function FinancingPage() {
                   </li>
                   <li className="flex gap-3 text-base leading-7 text-white/78">
                     <CheckCircle size={22} weight="duotone" className="mt-1 shrink-0 text-[var(--solar-lime)]" />
-                    <span>Employment/business details and monthly income</span>
+                    <span>
+                      Business details (CAC, status report, TIN, expense &amp; sales report) or employment
+                      details (employer, work email, job title, offer letter), plus monthly income
+                    </span>
                   </li>
                   <li className="flex gap-3 text-base leading-7 text-white/78">
                     <Bank size={22} weight="duotone" className="mt-1 shrink-0 text-[var(--solar-lime)]" />
-                    <span>Project cost, preferred tenure, and any down payment (bank account for repayment can follow during approval)</span>
+                    <span>
+                      Project cost, preferred tenure, any down payment, repayment bank details, 6 months&rsquo;
+                      bank statement, utility bill, valid ID, product invoice, clear photographs of you and
+                      both guarantors, and the guarantors&rsquo; details
+                    </span>
                   </li>
                 </ul>
                 <p className="mt-8 text-sm leading-6 text-white/60">
@@ -211,7 +218,7 @@ export default function FinancingPage() {
       </section>
 
       {/* Application form */}
-      <section className="px-4 py-24 md:px-8 md:py-36">
+      <section className="px-3 py-14 sm:px-4 md:px-8 md:py-36">
         <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <div className="sticky top-32">

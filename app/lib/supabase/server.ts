@@ -35,10 +35,15 @@ export async function createServerClient_() {
 
 export function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder.supabase.co";
-  const serviceKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    "placeholder-service-key";
+  // Fail closed: never silently downgrade the service-role client to the
+  // anon key. A missing SUPABASE_SERVICE_ROLE_KEY is a deployment
+  // misconfiguration and must surface loudly, not degrade privileges.
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!serviceKey) {
+    throw new Error(
+      "SUPABASE_SERVICE_ROLE_KEY is not configured — refusing to create the admin client.",
+    );
+  }
   return createSbClient(
     url,
     serviceKey,

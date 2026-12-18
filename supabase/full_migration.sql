@@ -1122,3 +1122,35 @@ create policy "financing admin write" on public.financing_applications
   for all using (public.is_admin(auth.uid())) with check (public.is_admin(auth.uid()));
 
 -- >>> END: 0009_financing_applications.sql <<<
+
+-- >>> START: 0010_financing_documents.sql <<<
+alter table public.financing_applications
+  add column if not exists applicant_type            text check (applicant_type in ('business','salary_earner')),
+  add column if not exists nin                       text check (nin is null or nin ~ '^[0-9]{11}$'),
+  add column if not exists registered_business_name  text,
+  add column if not exists nature_of_business        text,
+  add column if not exists tax_id_number             text,
+  add column if not exists official_email            text,
+  add column if not exists company_name              text,
+  add column if not exists guarantor_1_name          text,
+  add column if not exists guarantor_1_phone         text,
+  add column if not exists guarantor_1_address       text,
+  add column if not exists guarantor_2_name          text,
+  add column if not exists guarantor_2_phone         text,
+  add column if not exists guarantor_2_address       text,
+  add column if not exists documents                 jsonb not null default '{}'::jsonb;
+
+insert into storage.buckets (id, name, public)
+values ('financing-documents', 'financing-documents', false)
+on conflict (id) do nothing;
+-- >>> END: 0010_financing_documents.sql <<<
+
+-- >>> START: 0011_financing_hardening.sql <<<
+update storage.buckets
+set file_size_limit = 10485760,
+    allowed_mime_types = array['application/pdf','image/jpeg','image/png','image/webp']
+where id = 'financing-documents';
+
+revoke all on public.financing_applications from anon, authenticated;
+grant all on public.financing_applications to service_role;
+-- >>> END: 0011_financing_hardening.sql <<<

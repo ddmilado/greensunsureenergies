@@ -1,6 +1,7 @@
 import { listFinancingApplications } from "@/app/lib/dal";
 import { updateFinancingStatusAction } from "@/app/lib/actions/financing";
-import { FINANCING_STATUSES } from "@/app/lib/financing";
+import { createAdminClient } from "@/app/lib/supabase/server";
+import { APPLICANT_TYPE_LABELS, FINANCING_DOCUMENT_LABELS, FINANCING_STATUSES, type FinancingDocumentKey } from "@/app/lib/financing";
 import type { FinancingApplication } from "@/app/lib/types";
 import { AdminHeader, AdminEmpty, Panel } from "../AdminUI";
 
@@ -48,6 +49,18 @@ export default async function AdminFinancingPage() {
   const applications = await listFinancingApplications();
   const newCount = applications.filter((a) => a.status === "new").length;
 
+  // Short-lived signed URLs for uploaded documents (private bucket).
+  const admin = createAdminClient();
+  const documentUrls: Record<string, string> = {};
+  for (const app of applications) {
+    for (const [key, doc] of Object.entries(app.documents ?? {})) {
+      const { data } = await admin.storage
+        .from("financing-documents")
+        .createSignedUrl(doc.path, 3600);
+      if (data?.signedUrl) documentUrls[`${app.id}:${key}`] = data.signedUrl;
+    }
+  }
+
   return (
     <div>
       <AdminHeader
@@ -55,12 +68,22 @@ export default async function AdminFinancingPage() {
         title="Financing applications"
         description="Installment financing applications from the website. Contains BVNs and bank details — handle confidentially."
         action={
-          newCount > 0 ? (
-            <span className="tnum inline-flex items-center gap-2 rounded-full bg-[var(--solar-lime)]/20 px-3.5 py-2 text-xs font-semibold text-[var(--ink-950)] ring-1 ring-[var(--solar-lime)]/60">
-              <span className="size-1.5 rounded-full bg-[var(--brand-green)]" />
-              {newCount} new
-            </span>
-          ) : null
+          <span className="inline-flex flex-wrap items-center gap-2">
+            {newCount > 0 && (
+              <span className="tnum inline-flex items-center gap-2 rounded-full bg-[var(--solar-lime)]/20 px-3.5 py-2 text-xs font-semibold text-[var(--ink-950)] ring-1 ring-[var(--solar-lime)]/60">
+                <span className="size-1.5 rounded-full bg-[var(--brand-green)]" />
+                {newCount} new
+              </span>
+            )}
+            {applications.length > 0 && (
+              <a
+                href="/admin/financing/export"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[var(--brand-blue)] active:scale-[0.98]"
+              >
+                Export all as CSV
+              </a>
+            )}
+          </span>
         }
       />
 
@@ -132,7 +155,25 @@ export default async function AdminFinancingPage() {
 
                 <dl className="mt-3 grid gap-1.5 text-[11px] sm:grid-cols-2 lg:grid-cols-3">
                   <Detail label="BVN" value={app.bvn} />
+                  <Detail
+                    label="Applicant type"
+                    value={app.applicant_type ? APPLICANT_TYPE_LABELS[app.applicant_type] : null}
+                  />
+                  <Detail label="NIN" value={app.nin} />
                   <Detail label="Date of birth" value={app.date_of_birth} />
+                  <Detail label="Business" value={app.registered_business_name} />
+                  <Detail label="Nature of business" value={app.nature_of_business} />
+                  <Detail label="Tax ID / TIN" value={app.tax_id_number} />
+                  <Detail label="Work email" value={app.official_email} />
+                  <Detail label="Company" value={app.company_name} />
+                  <Detail
+                    label="Guarantor 1"
+                    value={[app.guarantor_1_name, app.guarantor_1_phone, app.guarantor_1_address].filter(Boolean).join(" · ") || null}
+                  />
+                  <Detail
+                    label="Guarantor 2"
+                    value={[app.guarantor_2_name, app.guarantor_2_phone, app.guarantor_2_address].filter(Boolean).join(" · ") || null}
+                  />
                   <Detail label="Amount requested" value={fmtNaira(app.amount_requested_kobo)} />
                   <Detail label="Tenure" value={`${app.preferred_tenure_months} months`} />
                   <Detail label="Down payment" value={fmtNaira(app.down_payment_kobo)} />
@@ -143,9 +184,10 @@ export default async function AdminFinancingPage() {
                       .filter(Boolean)
                       .join(" · ")}
                   />
+                  <Detail label="City" value={app.city} />
                   <Detail
                     label="Address"
-                    value={[app.address_line, app.city, app.lga, app.state].filter(Boolean).join(", ")}
+                    value={[app.address_line, app.lga, app.state].filter(Boolean).join(", ")}
                   />
                   <Detail label="Install at" value={app.installation_address} />
                   <Detail label="System wanted" value={app.system_description} />
@@ -154,6 +196,73 @@ export default async function AdminFinancingPage() {
                     value={[app.bank_name, app.bank_account_number].filter(Boolean).join(" · ") || null}
                   />
                 </dl>
+
+                {["applicant_photo", "guarantor_1_photo", "guarantor_2_photo"].some(
+                  (k) => app.documents?.[k],
+                ) && (
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    {(
+                      [
+                        ["applicant_photo", "Applicant"],
+                        ["guarantor_1_photo", "Guarantor 1"],
+                        ["guarantor_2_photo", "Guarantor 2"],
+                      ] as const
+                    ).map(([key, caption]) =>
+                      app.documents?.[key] && documentUrls[`${app.id}:${key}`] ? (
+                        <figure key={key} className="grid gap-1">
+                          <a href={documentUrls[`${app.id}:${key}`]} target="_blank" rel="noopener noreferrer">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={documentUrls[`${app.id}:${key}`]}
+                              alt={`${caption} photograph`}
+                              className="size-20 rounded-lg object-cover ring-1 ring-[var(--line)]"
+                            />
+                          </a>
+                          <figcaption className="text-center text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-600)]">
+                            {caption}
+                          </figcaption>
+                        </figure>
+                      ) : null,
+                    )}
+                  </div>
+                )}
+
+                {Object.keys(app.documents ?? {}).length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {Object.entries(app.documents ?? {}).map(([key, doc]) => {
+                      const url = documentUrls[`${app.id}:${key}`];
+                      const label =
+                        FINANCING_DOCUMENT_LABELS[key as FinancingDocumentKey] ?? key;
+                      return url ? (
+                        <a
+                          key={key}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-full bg-[var(--panel-muted)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-700)] ring-1 ring-[var(--line)] hover:text-[var(--brand-green)]"
+                        >
+                          {label} ↗
+                        </a>
+                      ) : (
+                        <span
+                          key={key}
+                          className="rounded-full bg-[var(--panel-muted)] px-2.5 py-1 text-[11px] text-[var(--ink-600)] ring-1 ring-[var(--line)]"
+                        >
+                          {label} ({doc.name})
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div className="mt-3">
+                  <a
+                    href={`/admin/financing/${app.id}/download`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 py-2 text-[11px] font-semibold text-white transition hover:bg-[var(--brand-blue)] active:scale-[0.98]"
+                  >
+                    Download all documents &amp; photos (.zip)
+                  </a>
+                </div>
 
                 {app.notes && (
                   <p className="mt-3 whitespace-pre-wrap rounded-lg bg-[var(--panel-muted)] p-3 text-[12.5px] leading-5 text-[var(--ink-700)] ring-1 ring-[var(--line)]">
