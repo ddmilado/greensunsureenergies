@@ -179,7 +179,12 @@ export default async function CartPage() {
                 Checkout
                 <ArrowRight size={16} weight="bold" />
               </Link>
-              <p className="mt-4 text-center text-xs text-white/40">
+              <p className="mt-4 text-center text-xs leading-5 text-white/50">
+                Or pay monthly: financing over 12–36 installments is available at checkout — from about{" "}
+                <span className="tnum font-semibold text-white/75">{formatNGN(subtotal / 36)}/month</span> over
+                36 months, subject to approval.
+              </p>
+              <p className="mt-2 text-center text-xs text-white/40">
                 Secure payment via Paystack · Card, transfer, USSD
               </p>
             </aside>

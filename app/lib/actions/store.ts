@@ -46,6 +46,15 @@ export async function removeFromCartAction(formData: FormData) {
   revalidatePath("/cart");
 }
 
+const nairaToKobo = (v: unknown) => {
+  if (v === "" || v === undefined || v === null) return null;
+  if (typeof v === "string") {
+    const n = Number(v.replace(/,/g, ""));
+    return Number.isFinite(n) ? Math.round(n * 100) : NaN;
+  }
+  return v;
+};
+
 const CheckoutSchema = z.object({
   email: z.email(),
   full_name: z.string().min(2),
@@ -55,6 +64,12 @@ const CheckoutSchema = z.object({
   city: z.string().min(2),
   state: z.string().min(2),
   postal_code: z.string().optional().default(""),
+  payment_method: z.enum(["paystack", "financing"]).default("paystack"),
+  financing_tenure_months: z.coerce.number().int().optional(),
+  financing_down_payment_ngn: z.preprocess(
+    nairaToKobo,
+    z.number().int().min(0).nullable().optional(),
+  ),
 });
 
 export async function startCheckoutAction(_prev: unknown, formData: FormData) {
@@ -73,6 +88,22 @@ export async function startCheckoutAction(_prev: unknown, formData: FormData) {
   const shipping = subtotal >= 5_000_00 ? 0 : 150_000; // free over ₦5,000, else ₦1,500
   const total = subtotal + shipping;
   const reference = `dd_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+
+  const isFinancing = parsed.data.payment_method === "financing";
+  const tenure = parsed.data.financing_tenure_months ?? 24;
+  const downPaymentKobo = parsed.data.financing_down_payment_ngn ?? null;
+  if (isFinancing) {
+    if (![12, 18, 24, 36].includes(tenure)) {
+      return { errors: { financing_tenure_months: ["Choose 12, 18, 24, or 36 months."] } };
+    }
+    if (downPaymentKobo !== null && downPaymentKobo >= total) {
+      return {
+        errors: {
+          financing_down_payment_ngn: ["Your down payment must be less than the order total."],
+        },
+      };
+    }
+  }
 
   const sb = await createServerClient_();
   const user = await getSessionUser();
@@ -94,7 +125,10 @@ export async function startCheckoutAction(_prev: unknown, formData: FormData) {
       ship_state: parsed.data.state,
       ship_postal_code: parsed.data.postal_code,
       ship_country: "Nigeria",
-      paystack_reference: reference,
+      paystack_reference: isFinancing ? null : reference,
+      payment_method: parsed.data.payment_method,
+      financing_tenure_months: isFinancing ? tenure : null,
+      financing_down_payment_kobo: isFinancing ? downPaymentKobo : null,
     })
     .select("id")
     .single();
@@ -112,6 +146,29 @@ export async function startCheckoutAction(_prev: unknown, formData: FormData) {
   const { error: itemsError } = await sb.from("order_items").insert(itemsPayload);
   if (itemsError) {
     return { message: "Could not save order items." };
+  }
+
+  if (isFinancing) {
+    await clearCart();
+    const itemsSummary = items
+      .map((it) => `${it.product?.name ?? "Item"} x${it.quantity}`)
+      .join(", ")
+      .slice(0, 180);
+    const params = new URLSearchParams({
+      from: "store",
+      order: order.id,
+      amount: String(total / 100),
+      tenure: String(tenure),
+      name: parsed.data.full_name,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      address: [parsed.data.address1, parsed.data.address2].filter(Boolean).join(", "),
+      city: parsed.data.city,
+      state: parsed.data.state,
+      system: `Store order: ${itemsSummary}`,
+    });
+    if (downPaymentKobo) params.set("down", String(downPaymentKobo / 100));
+    redirect(`/financing?${params.toString()}#apply`);
   }
 
   const callbackUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/checkout/return?reference=${reference}`;

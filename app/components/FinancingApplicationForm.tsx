@@ -174,7 +174,22 @@ function PhotoField(props: {
   return <UploadField {...props} photo />;
 }
 
-export function FinancingApplicationForm() {
+export type FinancingFormDefaults = {
+  full_name?: string;
+  email?: string;
+  phone?: string;
+  address_line?: string;
+  city?: string;
+  state?: string;
+  system_description?: string;
+  amount_requested_ngn?: string;
+  preferred_tenure_months?: string;
+  down_payment_ngn?: string;
+  store_order_id?: string;
+};
+
+export function FinancingApplicationForm({ defaults }: { defaults?: FinancingFormDefaults }) {
+  const fromStore = !!defaults?.store_order_id && /^[0-9a-f-]{36}$/i.test(defaults.store_order_id);
   const [state, formAction] = useActionState<FinancingFormState | undefined, FormData>(
     submitFinancingApplicationAction,
     undefined,
@@ -256,10 +271,21 @@ export function FinancingApplicationForm() {
 
         <div className="mt-6 grid gap-5 sm:mt-8">
           <input type="hidden" name="source" value="financing-page" />
+          {fromStore && (
+            <>
+              <input type="hidden" name="store_order_id" value={defaults?.store_order_id} />
+              <p className="rounded-xl bg-[var(--shell)] px-4 py-3 text-sm leading-6 text-[var(--ink-700)] ring-1 ring-[var(--brand-green)]">
+                <strong className="text-[var(--ink-950)]">Financing for your store order.</strong> Your cart
+                total and delivery details are prefilled below — just add your BVN/NIN, income details,
+                guarantors and documents to complete the application. No product-invoice upload is needed
+                for store orders.
+              </p>
+            </>
+          )}
 
           <SectionTitle>About you</SectionTitle>
           <Field label="Full name *" error={errors.full_name}>
-            <input className="form-field" name="full_name" autoComplete="name" placeholder="As it appears on your BVN / bank account" required />
+            <input className="form-field" name="full_name" autoComplete="name" placeholder="As it appears on your BVN / bank account" required defaultValue={defaults?.full_name} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field
@@ -285,11 +311,12 @@ export function FinancingApplicationForm() {
                 spellCheck={false}
                 placeholder="you@example.com"
                 required
+                defaultValue={defaults?.email}
                 onBlur={(e) => void handleEmailBlur(e, setEmailFeedback)}
               />
             </Field>
             <Field label="Phone (WhatsApp preferred) *" error={errors.phone}>
-              <input className="form-field" name="phone" type="tel" autoComplete="tel" placeholder="0803 000 0000" required />
+              <input className="form-field" name="phone" type="tel" autoComplete="tel" placeholder="0803 000 0000" required defaultValue={defaults?.phone} />
             </Field>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
@@ -339,14 +366,14 @@ export function FinancingApplicationForm() {
 
           <SectionTitle>Where you live</SectionTitle>
           <Field label="Home address *" error={errors.address_line}>
-            <input className="form-field" name="address_line" autoComplete="street-address" placeholder="House number, street, area" required />
+            <input className="form-field" name="address_line" autoComplete="street-address" placeholder="House number, street, area" required defaultValue={defaults?.address_line} />
           </Field>
           <div className="grid gap-4 sm:grid-cols-[1fr_1fr_1fr]">
             <Field label="City / town *" error={errors.city}>
-              <input className="form-field" name="city" autoComplete="address-level2" placeholder="e.g. Warri, Lagos, Abuja" required />
+              <input className="form-field" name="city" autoComplete="address-level2" placeholder="e.g. Warri, Lagos, Abuja" required defaultValue={defaults?.city} />
             </Field>
             <Field label="State *" error={errors.state}>
-              <select name="state" className="form-field" required defaultValue="">
+              <select name="state" className="form-field" required defaultValue={defaults?.state && (NIGERIAN_STATES as readonly string[]).includes(defaults.state) ? defaults.state : ""}>
                 <option value="" disabled>
                   Select state
                 </option>
@@ -366,7 +393,7 @@ export function FinancingApplicationForm() {
             hint="Leave blank if the solar system will be installed at your home address above."
             error={errors.installation_address}
           >
-            <textarea className="form-field min-h-24 resize-y" name="installation_address" placeholder="Where should the system be installed?" />
+            <textarea className="form-field min-h-24 resize-y" name="installation_address" placeholder="Where should the system be installed?" defaultValue={fromStore ? defaults?.address_line : undefined} />
           </Field>
 
           <SectionTitle>Type of applicant *</SectionTitle>
@@ -503,15 +530,15 @@ export function FinancingApplicationForm() {
               </select>
             </Field>
             <Field label="What do you want powered? (system size if known)" error={errors.system_description}>
-              <input className="form-field" name="system_description" placeholder="e.g. 7.5kVA for a 3-bedroom flat" />
+              <input className="form-field" name="system_description" placeholder="e.g. 7.5kVA for a 3-bedroom flat" defaultValue={defaults?.system_description} />
             </Field>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label="Amount to finance (₦) *" hint="Total project cost you want on installments." error={errors.amount_requested_ngn}>
-              <input className="form-field" name="amount_requested_ngn" type="number" min="1" step="1" inputMode="numeric" placeholder="e.g. 2500000" required />
+              <input className="form-field" name="amount_requested_ngn" type="number" min="1" step="1" inputMode="numeric" placeholder="e.g. 2500000" required defaultValue={defaults?.amount_requested_ngn} />
             </Field>
             <Field label="Repayment period *" error={errors.preferred_tenure_months}>
-              <select name="preferred_tenure_months" className="form-field" required defaultValue="">
+              <select name="preferred_tenure_months" className="form-field" required defaultValue={defaults?.preferred_tenure_months && (FINANCING_TENURES as readonly number[]).includes(Number(defaults.preferred_tenure_months)) ? defaults.preferred_tenure_months : ""}>
                 <option value="" disabled>
                   Choose period
                 </option>
@@ -523,7 +550,7 @@ export function FinancingApplicationForm() {
               </select>
             </Field>
             <Field label="Down payment (₦)" hint="Optional — only if you plan to pay something upfront." error={errors.down_payment_ngn}>
-              <input className="form-field" name="down_payment_ngn" type="number" min="0" step="1" inputMode="numeric" placeholder="e.g. 500000" />
+              <input className="form-field" name="down_payment_ngn" type="number" min="0" step="1" inputMode="numeric" placeholder="e.g. 500000" defaultValue={defaults?.down_payment_ngn} />
             </Field>
           </div>
 
@@ -582,15 +609,22 @@ export function FinancingApplicationForm() {
           />
 
           <SectionTitle>Product invoice</SectionTitle>
-          <DocumentField
-            docKey="product_invoice"
-            label="Product Invoice"
-            hint="Attach the product invoice (PDF or image). If you don't have one yet, request a free quote on the contact page first, then apply."
-            error={errors.product_invoice}
-          />
+          {fromStore ? (
+            <p className="rounded-xl bg-[var(--shell)] px-4 py-3 text-sm leading-6 text-[var(--ink-600)] ring-1 ring-[var(--line)]">
+              Covered by your store order — no upload needed. Your cart items and total are attached to this
+              application.
+            </p>
+          ) : (
+            <DocumentField
+              docKey="product_invoice"
+              label="Product Invoice"
+              hint="Attach the product invoice (PDF or image). If you don't have one yet, request a free quote on the contact page first, then apply."
+              error={errors.product_invoice}
+            />
+          )}
 
           <Field label="Anything else we should know?" error={errors.notes}>
-            <textarea className="form-field min-h-24 resize-y" name="notes" placeholder="Existing quote, timeline, questions…" />
+            <textarea className="form-field min-h-24 resize-y" name="notes" placeholder="Existing quote, timeline, questions…" defaultValue={fromStore ? `Store checkout order: ${defaults?.store_order_id}` : undefined} />
           </Field>
 
           <div className="grid gap-3">

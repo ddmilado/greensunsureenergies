@@ -1154,3 +1154,13 @@ where id = 'financing-documents';
 revoke all on public.financing_applications from anon, authenticated;
 grant all on public.financing_applications to service_role;
 -- >>> END: 0011_financing_hardening.sql <<<
+
+-- >>> START: 0012_financing_checkout.sql <<<
+alter table public.orders
+  add column if not exists payment_method              text not null default 'paystack'
+                               check (payment_method in ('paystack','financing')),
+  add column if not exists financing_tenure_months     integer
+                               check (financing_tenure_months is null or financing_tenure_months in (12,18,24,36)),
+  add column if not exists financing_down_payment_kobo bigint
+                               check (financing_down_payment_kobo is null or financing_down_payment_kobo >= 0);
+-- >>> END: 0012_financing_checkout.sql <<<

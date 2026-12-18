@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle, ShieldCheck, Truck, ArrowLeft } from "@phosphor-icons/react/dist/ssr";
+import { CheckCircle, ShieldCheck, Truck, ArrowLeft, Bank } from "@phosphor-icons/react/dist/ssr";
 import { getProductBySlug, listProducts } from "@/app/lib/dal";
 import { formatNGN } from "@/app/lib/format";
 import { addToCartAction } from "@/app/lib/actions/store";
@@ -96,6 +96,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     </span>
                   )}
                 </div>
+                <p className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-[var(--ink-600)]">
+                  <Bank size={16} weight="duotone" className="shrink-0 text-[var(--brand-green)]" aria-hidden />
+                  <span>
+                    or from <span className="tnum font-semibold text-[var(--ink-950)]">{formatNGN(product.price_kobo / 36)}/month</span>{" "}
+                    over 36 months with financing at checkout.{" "}
+                    <Link href="/financing" className="font-semibold text-[var(--brand-blue)] underline underline-offset-4 hover:text-[var(--ink-950)]">
+                      How financing works
+                    </Link>
+                  </span>
+                </p>
 
                 {/* Availability */}
                 <div className="mt-4 flex items-center gap-2 text-sm">

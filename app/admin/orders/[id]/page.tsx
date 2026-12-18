@@ -124,6 +124,14 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                 <dt className="text-[var(--ink-600)]">Phone</dt>
                 <dd className="text-right font-medium text-[var(--ink-950)]">{order.ship_phone ?? "—"}</dd>
               </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-[var(--ink-600)]">Payment</dt>
+                <dd className="text-right font-medium text-[var(--ink-950)]">
+                  {order.payment_method === "financing"
+                    ? `Financing — ${order.financing_tenure_months ?? "—"} months`
+                    : "Paystack (paid in full)"}
+                </dd>
+              </div>
               <div className="flex items-start justify-between gap-3">
                 <dt className="shrink-0 text-[var(--ink-600)]">Address</dt>
                 <dd className="text-right font-medium text-[var(--ink-950)]">

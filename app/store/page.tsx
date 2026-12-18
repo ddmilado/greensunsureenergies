@@ -9,6 +9,8 @@ import {
   Wrench,
   Lightning,
   Monitor,
+  Bank,
+  ArrowRight,
 } from "@phosphor-icons/react/dist/ssr";
 import { listProducts, listCategories } from "@/app/lib/dal";
 import { formatNGN } from "@/app/lib/format";
@@ -29,7 +31,7 @@ const DEFAULT_ICON = { icon: Package, color: "text-[var(--ink-600)]" };
 export const metadata: Metadata = {
   title: "Solar Store | Batteries, Inverters, Panels & Accessories",
   description:
-    "Shop genuine solar batteries, inverters, panels, and accessories. Shipped nationwide. Pay with card, transfer, or USSD.",
+    "Shop genuine solar batteries, inverters, panels, and accessories. Shipped nationwide. Pay in full or spread the cost over 12–36 monthly installments with solar financing at checkout.",
   alternates: { canonical: "/store" },
 };
 
@@ -60,6 +62,16 @@ export default async function StorePage({ searchParams }: { searchParams: Promis
           <p className="mt-5 max-w-xl text-lg leading-8 text-white/72">
             Genuine batteries, inverters, panels, and accessories — shipped nationwide. Pay with card, transfer, or USSD.
           </p>
+          <Link
+            href="/financing"
+            className="group mt-6 inline-flex max-w-full items-center gap-2.5 rounded-full bg-white/8 py-2 pl-3 pr-4 text-sm text-white ring-1 ring-white/16 backdrop-blur-md transition hover:bg-white/12 hover:ring-[var(--solar-lime)]/60"
+          >
+            <Bank size={18} weight="duotone" className="shrink-0 text-[var(--solar-lime)]" />
+            <span className="min-w-0">
+              <span className="font-semibold">Pay small small:</span> financing available at checkout — 12–36 monthly installments
+            </span>
+            <ArrowRight size={15} weight="bold" className="shrink-0 transition group-hover:translate-x-0.5" />
+          </Link>
 
           {/* Search */}
           <form action="/store" className="mt-8 flex max-w-md gap-2">

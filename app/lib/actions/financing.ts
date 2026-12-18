@@ -189,10 +189,16 @@ function isPhotoKey(key: string): key is FinancingPhotoKey {
   return PHOTO_KEYS.has(key);
 }
 
-function requiredDocumentKeys(applicantType: "business" | "salary_earner"): FinancingDocumentKey[] {
+function requiredDocumentKeys(
+  applicantType: "business" | "salary_earner",
+  opts: { skipProductInvoice?: boolean } = {},
+): FinancingDocumentKey[] {
+  const common = FINANCING_DOCUMENTS.common.filter(
+    (d) => !(opts.skipProductInvoice && d.key === "product_invoice"),
+  );
   return [
     ...FINANCING_DOCUMENTS[applicantType].map((d) => d.key),
-    ...FINANCING_DOCUMENTS.common.map((d) => d.key),
+    ...common.map((d) => d.key),
     ...FINANCING_PHOTOS.map((d) => d.key),
   ] as FinancingDocumentKey[];
 }
@@ -200,10 +206,11 @@ function requiredDocumentKeys(applicantType: "business" | "salary_earner"): Fina
 function validateDocuments(
   formData: FormData,
   applicantType: "business" | "salary_earner",
+  opts: { skipProductInvoice?: boolean } = {},
 ): { files: Map<FinancingDocumentKey, File>; errors: Record<string, string[]> } {
   const files = new Map<FinancingDocumentKey, File>();
   const errors: Record<string, string[]> = {};
-  for (const key of requiredDocumentKeys(applicantType)) {
+  for (const key of requiredDocumentKeys(applicantType, opts)) {
     const photo = isPhotoKey(key);
     const file = formData.get(key);
     if (!(file instanceof File) || file.size === 0) {
@@ -299,7 +306,29 @@ export async function submitFinancingApplicationAction(
     };
   }
 
-  const { files, errors: docErrors } = validateDocuments(formData, d.applicant_type);
+  const admin = createAdminClient();
+
+  // Store-checkout financing: when the applicant arrived from checkout
+  // with a real order id, the order itself stands in for the product
+  // invoice (they have no invoice yet — the order is unpaid).
+  const storeOrderIdRaw = formData.get("store_order_id");
+  const storeOrderId =
+    typeof storeOrderIdRaw === "string" && /^[0-9a-f-]{36}$/i.test(storeOrderIdRaw)
+      ? storeOrderIdRaw
+      : null;
+  let storeOrder: { id: string; total_kobo: number } | null = null;
+  if (storeOrderId) {
+    const { data } = await admin
+      .from("orders")
+      .select("id, total_kobo")
+      .eq("id", storeOrderId)
+      .maybeSingle();
+    storeOrder = data ?? null;
+  }
+
+  const { files, errors: docErrors } = validateDocuments(formData, d.applicant_type, {
+    skipProductInvoice: storeOrder !== null,
+  });
   if (Object.keys(docErrors).length > 0) {
     return {
       errors: docErrors,
@@ -321,7 +350,6 @@ export async function submitFinancingApplicationAction(
     // request context is best-effort only
   }
 
-  const admin = createAdminClient();
   let documents: Record<string, FinancingDocumentMeta>;
   try {
     documents = await uploadDocuments(admin, files);
@@ -372,10 +400,13 @@ export async function submitFinancingApplicationAction(
       guarantor_2_address: d.guarantor_2_address,
       documents,
       notes: d.notes,
-      source: d.source || "financing-form",
+      source: storeOrder ? "store-checkout" : d.source || "financing-form",
       page_path: pagePath,
       meta: {
         user_agent: userAgent,
+        store_order: storeOrder
+          ? { id: storeOrder.id, total_kobo: storeOrder.total_kobo }
+          : null,
         confirmations: {
           data_policy: true,
           accuracy: true,

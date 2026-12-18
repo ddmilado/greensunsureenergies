@@ -85,6 +85,9 @@ export type Order = {
   ship_country: string | null;
   paystack_reference: string | null;
   paystack_authorization_url: string | null;
+  payment_method: "paystack" | "financing";
+  financing_tenure_months: number | null;
+  financing_down_payment_kobo: number | null;
   paid_at: string | null;
   created_at: string;
   updated_at: string;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Lock, Truck, ShieldCheck, Headset } from "@phosphor-icons/react/dist/ssr";
+import { Lock, Truck, ShieldCheck, Headset, Bank } from "@phosphor-icons/react/dist/ssr";
 import { getCart } from "@/app/lib/cart";
 import { getSessionUser } from "@/app/lib/dal";
 import { formatNGN } from "@/app/lib/format";
@@ -90,6 +90,7 @@ export default async function CheckoutPage() {
             <CheckoutForm
               defaults={{ full_name: user.fullName ?? undefined, email: user.email }}
               submitLabel={`Pay ${formatNGN(total)} with Paystack`}
+              totalKobo={total}
             />
 
             {/* Summary */}
@@ -176,6 +177,18 @@ export default async function CheckoutPage() {
                     <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/60">Warranty</span>
                   </div>
                 </div>
+              </div>
+
+              <div className="mt-3 flex items-start gap-2.5 rounded-2xl bg-white p-4 text-xs leading-5 text-[var(--ink-600)] ring-1 ring-[var(--line)]">
+                <Bank size={16} weight="duotone" className="mt-0.5 shrink-0 text-[var(--brand-green)]" />
+                <p>
+                  <span className="font-semibold text-[var(--ink-950)]">Pay small small:</span> this order can
+                  be financed over 12–36 monthly installments. Choose “Pay monthly” in step 3 — from about{" "}
+                  <span className="tnum font-semibold text-[var(--ink-950)]">
+                    {formatNGN(total / 36)}/month
+                  </span>{" "}
+                  over 36 months, subject to approval.
+                </p>
               </div>
 
               <div className="mt-3 flex items-start gap-2.5 rounded-2xl bg-white p-4 text-xs leading-5 text-[var(--ink-600)] ring-1 ring-[var(--line)]">

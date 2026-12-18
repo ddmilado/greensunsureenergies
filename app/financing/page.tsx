@@ -95,7 +95,13 @@ const financingFaqs = [
   },
 ];
 
-export default function FinancingPage() {
+export default async function FinancingPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const param = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   return (
     <main id="main" className="overflow-x-clip">
       <JsonLd data={breadcrumbsJsonLd([{ name: "Home", path: "/" }, { name: "Financing", path: "/financing" }])} />
@@ -244,7 +250,21 @@ export default function FinancingPage() {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <FinancingApplicationForm />
+            <FinancingApplicationForm
+              defaults={{
+                full_name: param("name"),
+                email: param("email"),
+                phone: param("phone"),
+                address_line: param("address"),
+                city: param("city"),
+                state: param("state"),
+                system_description: param("system"),
+                amount_requested_ngn: param("amount"),
+                preferred_tenure_months: param("tenure"),
+                down_payment_ngn: param("down"),
+                store_order_id: param("from") === "store" ? param("order") : undefined,
+              }}
+            />
           </Reveal>
         </div>
       </section>

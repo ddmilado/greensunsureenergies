@@ -1,9 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import Link from "next/link";
 import { startCheckoutAction } from "@/app/lib/actions/store";
+import { FINANCING_TENURES } from "@/app/lib/financing";
+import { formatNGN } from "@/app/lib/format";
 import { BrandSubmit } from "../components/StoreUI";
-import { Lock } from "@phosphor-icons/react";
+import { Bank, Lock } from "@phosphor-icons/react";
 
 type State = { errors?: Record<string, string[]>; message?: string } | undefined;
 
@@ -34,13 +37,21 @@ function ErrorText({ msg }: { msg?: string }) {
 export function CheckoutForm({
   defaults,
   submitLabel,
+  totalKobo,
 }: {
   defaults?: { full_name?: string | null; email?: string | null };
   submitLabel?: string;
+  totalKobo: number;
 }) {
   const [state, action] = useActionState<State, FormData>(startCheckoutAction, undefined);
+  const [method, setMethod] = useState<"paystack" | "financing">("paystack");
+  const [tenure, setTenure] = useState(24);
+  const [downPayment, setDownPayment] = useState("");
 
   const err = (k: string) => state?.errors?.[k]?.[0];
+  const isFinancing = method === "financing";
+  const downKobo = Math.round((Number(downPayment.replace(/,/g, "")) || 0) * 100);
+  const monthlyKobo = Math.max(0, totalKobo - downKobo) / tenure;
 
   return (
     <form action={action} className="grid gap-6">
@@ -106,18 +117,120 @@ export function CheckoutForm({
       <fieldset className="rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
         <div className="rounded-[1.6rem] bg-white p-6 dark:bg-[var(--shell)]">
           <legend className="sr-only">Payment</legend>
-          <SectionTitle n="3" title="Payment" sub="Handled securely by Paystack — no card details on our servers" />
-          <div className="mt-4 flex flex-wrap gap-2">
-            {["Cards", "Bank transfer", "USSD"].map((m) => (
-              <span
-                key={m}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mist)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-700)] ring-1 ring-[var(--line)]"
-              >
-                <Lock size={11} weight="fill" />
-                {m}
+          <SectionTitle n="3" title="Payment" sub="Pay in full now, or spread the cost monthly with financing" />
+          <div className="mt-5 grid gap-3" role="radiogroup" aria-label="Payment method">
+            <label
+              className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-xl px-4 py-3.5 ring-1 transition ${
+                method === "paystack"
+                  ? "bg-[var(--shell)] ring-[var(--brand-green)]"
+                  : "ring-[var(--line)] hover:ring-[var(--brand-green)]/50"
+              }`}
+            >
+              <input
+                type="radio"
+                name="payment_method"
+                value="paystack"
+                checked={method === "paystack"}
+                onChange={() => setMethod("paystack")}
+                className="mt-0.5 size-5 shrink-0 accent-[var(--brand-green)]"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-950)]">
+                  <Lock size={16} weight="duotone" className="shrink-0 text-[var(--brand-green)]" aria-hidden />
+                  Pay in full — {formatNGN(totalKobo)}
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-[var(--ink-600)]">
+                  Card, bank transfer or USSD, handled securely by Paystack.
+                </span>
               </span>
-            ))}
+            </label>
+            <label
+              className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-xl px-4 py-3.5 ring-1 transition ${
+                method === "financing"
+                  ? "bg-[var(--shell)] ring-[var(--brand-green)]"
+                  : "ring-[var(--line)] hover:ring-[var(--brand-green)]/50"
+              }`}
+            >
+              <input
+                type="radio"
+                name="payment_method"
+                value="financing"
+                checked={method === "financing"}
+                onChange={() => setMethod("financing")}
+                className="mt-0.5 size-5 shrink-0 accent-[var(--brand-green)]"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 text-sm font-semibold text-[var(--ink-950)]">
+                  <Bank size={16} weight="duotone" className="shrink-0 text-[var(--brand-green)]" aria-hidden />
+                  Pay monthly — solar financing
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-[var(--ink-600)]">
+                  Spread the cost over 12–36 monthly installments, subject to approval. No payment is taken
+                  now — you&rsquo;ll complete a short financing application next (BVN, guarantors and
+                  documents).{" "}
+                  <Link href="/financing" target="_blank" className="font-semibold text-[var(--ink-950)] underline underline-offset-4">
+                    How financing works
+                  </Link>
+                </span>
+              </span>
+            </label>
           </div>
+
+          {isFinancing && (
+            <div className="mt-4 grid gap-4 rounded-xl bg-[var(--shell)] p-4 ring-1 ring-[var(--line)] sm:grid-cols-2">
+              <label className="grid gap-1.5">
+                <span className={label}>Repayment period *</span>
+                <select
+                  name="financing_tenure_months"
+                  className={input}
+                  value={tenure}
+                  onChange={(e) => setTenure(Number(e.target.value))}
+                >
+                  {FINANCING_TENURES.map((t) => (
+                    <option key={t} value={t}>
+                      {t} months
+                    </option>
+                  ))}
+                </select>
+                <ErrorText msg={err("financing_tenure_months")} />
+              </label>
+              <label className="grid gap-1.5">
+                <span className={label}>Down payment (₦) — optional</span>
+                <input
+                  name="financing_down_payment_ngn"
+                  type="number"
+                  min="0"
+                  step="1"
+                  inputMode="numeric"
+                  className={input}
+                  placeholder="0"
+                  value={downPayment}
+                  onChange={(e) => setDownPayment(e.target.value)}
+                />
+                <ErrorText msg={err("financing_down_payment_ngn")} />
+              </label>
+              <p className="tnum text-sm leading-6 text-[var(--ink-700)] sm:col-span-2">
+                That&rsquo;s roughly{" "}
+                <strong>{formatNGN(monthlyKobo)}/month</strong> over {tenure} months for the amount financed.
+                Interest and fees are set by our finance partner and confirmed with you in writing before
+                you sign anything — applying does not guarantee approval.
+              </p>
+            </div>
+          )}
+
+          {!isFinancing && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Cards", "Bank transfer", "USSD"].map((m) => (
+                <span
+                  key={m}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mist)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-700)] ring-1 ring-[var(--line)]"
+                >
+                  <Lock size={11} weight="fill" />
+                  {m}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </fieldset>
 
@@ -128,13 +241,19 @@ export function CheckoutForm({
       <div className="rounded-[1.25rem] bg-[var(--shell)] p-1.5 ring-1 ring-[var(--line)]">
         <div className="rounded-[1.6rem] bg-white px-6 py-4 dark:bg-[var(--shell)]">
           <BrandSubmit
-            label={submitLabel ?? "Pay with Paystack"}
-            pendingLabel="Redirecting to Paystack…"
+            label={
+              isFinancing
+                ? "Continue to financing application"
+                : (submitLabel ?? "Pay with Paystack")
+            }
+            pendingLabel={isFinancing ? "Preparing your application…" : "Redirecting to Paystack…"}
             fullWidth
-            icon={<Lock size={16} weight="bold" />}
+            icon={isFinancing ? <Bank size={16} weight="bold" /> : <Lock size={16} weight="bold" />}
           />
           <p className="mt-3 text-center text-[11px] leading-4 text-[var(--ink-300)]">
-            You&rsquo;ll be redirected to Paystack to complete payment, then returned here for confirmation.
+            {isFinancing
+              ? "No payment is taken now. You'll complete the financing application (BVN, guarantors and documents) and we'll confirm any offer in writing before installation."
+              : "You'll be redirected to Paystack to complete payment, then returned here for confirmation."}
           </p>
         </div>
       </div>
